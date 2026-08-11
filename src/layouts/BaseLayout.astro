@@ -1,0 +1,64 @@
+---
+import "../styles/global.css";
+
+const { title, description, image } = Astro.props;
+const pageTitle = title || "Free Audio Extractor - Extract Audio from Video | No Upload Required";
+const pageDesc = description || "Extract audio from any video instantly. Free, private, no upload needed. Your files never leave your device. Supports MP3, WAV, AAC, FLAC and more. Batch processing built in.";
+const canonicalPath = Astro.url.pathname === "/" ? "" : Astro.url.pathname;
+const canonical = new URL(canonicalPath || "/", "https://audio-extractor.com").href;
+const canonicalFinal = canonical === "https://audio-extractor.com/" ? "https://audio-extractor.com" : canonical;
+const ogImage = image || "https://audio-extractor.com/og-default.png";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content={canonicalFinal} />
+  <meta property="og:site_name" content="AudioExtractor" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDesc} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <link rel="canonical" href={canonicalFinal} />
+
+  <link rel="manifest" href="/manifest.json" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { visibility: hidden; }
+    html.fonts-loaded body { visibility: visible; }
+  </style>
+  <script>
+    document.fonts.ready.then(function() {
+      document.documentElement.classList.add('fonts-loaded');
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  </script>
+</head>
+<body class="min-h-dvh">
+  <slot />
+</body>
+</html>

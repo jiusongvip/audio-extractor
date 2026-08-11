@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About AudioExtractor — Free Client-Side Audio Extraction Tool"
+  description="Meet the team behind AudioExtractor. The only free audio extractor that processes files entirely on your device via WebAssembly. No upload, no server, no tracking."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <a href="/" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors mb-8">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L5 7l4 4"/></svg>
+      Back to Extractor
+    </a>
+
+    <div class="max-w-3xl">
+      
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "About AudioExtractor", "item": "https://audio-extractor.com/about"}]}' />
+
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "Organization", "name": "AudioExtractor", "url": "https://audio-extractor.com/", "description": "Independent team building privacy-first multimedia tools. Audio extraction fully client-side via WebAssembly.", "foundingDate": "2025", "contactPoint": {"@type": "ContactPoint", "email": "hello@audio-extractor.com", "contactType": "customer support"}}' />
+    <h1 class="text-3xl md:text-4xl tracking-tight leading-tight font-bold">About AudioExtractor</h1>
+      <p class="mt-4 text-lg text-[var(--color-text-secondary)] leading-relaxed">We are a small team of engineers who believe that extracting audio from video should be instant, private, and free. No server uploads. No signups. No limits.</p>
+
+      <div class="mt-10 space-y-10 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Who We Are</h2>
+          <p>AudioExtractor is built and maintained by a team of software engineers with backgrounds in multimedia processing, browser technologies, and privacy-focused software. We have worked with FFmpeg, WebAssembly, and web performance for years, and we built this tool to solve a problem we personally encountered: the need to quickly extract audio from a video without uploading it to a third-party server.</p>
+          <p class="mt-3">We are not a large company. We are a small, independent team that values transparency, privacy, and practical engineering. Every feature you see — batch processing, full quality control, audio trimming — exists because we wanted it ourselves.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Why We Built This</h2>
+          <p>Every other "free online audio converter" works the same way: you upload your video to their server, they process it, and you download the result. This model has three fundamental problems:</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2">
+            <li><strong>Privacy:</strong> Your video file — which could be a family recording, a business presentation, or private content — sits on a stranger's server. Most services do not clearly state how long they retain files or what they do with them.</li>
+            <li><strong>Speed:</strong> Uploading a 500 MB video over a home internet connection can take minutes. Our WebAssembly engine starts processing in under 3 seconds for the same file.</li>
+            <li><strong>Limits:</strong> Server costs force free tools to impose file size caps (typically 100 MB to 2 GB), bitrate restrictions, and format lock-ins. When processing happens on your device, there is no per-file cost to recoup — so there are no limits.</li>
+          </ul>
+          <p class="mt-3">We built AudioExtractor to eliminate all three problems. Your files never leave your device. Processing is instant. There are no arbitrary caps.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] mb-4">How It Works</h2>
+          <p>AudioExtractor uses FFmpeg — the industry-standard multimedia framework trusted by VLC, YouTube, and thousands of professional tools — compiled to WebAssembly. When you open our tool, the FFmpeg engine loads into your browser. Your video file is read directly into browser memory, processed locally by FFmpeg, and the resulting audio file is saved to your device.</p>
+          <p class="mt-3">At no point does your video travel over the network to any server. There is no server to receive it. The entire pipeline is client-side. This architecture also means AudioExtractor works offline: add it to your home screen as a PWA and you can extract audio without an internet connection.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Our Values</h2>
+          <div class="grid sm:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl border border-[var(--color-border)]">
+              <p class="font-bold text-sm text-[var(--color-text-primary)]">Privacy by Design</p>
+              <p class="text-xs mt-1">We do not collect, store, or transmit your files. We do not use analytics, cookies, or tracking. Privacy is not a feature — it is the architecture.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-[var(--color-border)]">
+              <p class="font-bold text-sm text-[var(--color-text-primary)]">Free Forever</p>
+              <p class="text-xs mt-1">No premium tiers. No watermarks. No trial periods. Every feature is free because local processing costs us nothing to run.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-[var(--color-border)]">
+              <p class="font-bold text-sm text-[var(--color-text-primary)]">No Limits</p>
+              <p class="text-xs mt-1">No file size caps. No bitrate restrictions. No format lock-ins. Your hardware is the only constraint — and modern devices handle 4K video just fine.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-[var(--color-border)]">
+              <p class="font-bold text-sm text-[var(--color-text-primary)]">Open Standards</p>
+              <p class="text-xs mt-1">Built on FFmpeg and WebAssembly — open, auditable technologies. No proprietary black boxes. You can inspect what runs in your browser.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Contact Us</h2>
+          <p>Have questions, feedback, or feature requests? We read every message and prioritize based on user input. Reach us at <a href="mailto:hello@audio-extractor.com" class="text-[var(--color-accent)] hover:underline">hello@audio-extractor.com</a> or visit our <a href="/contact" class="text-[var(--color-accent)] hover:underline">contact page</a>.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</BaseLayout>

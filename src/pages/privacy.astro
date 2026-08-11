@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy Policy — AudioExtractor"
+  description="AudioExtractor privacy policy. Your files never leave your device. All processing happens locally via WebAssembly. No data collection, no cookies, no tracking."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-3xl">
+      
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://audio-extractor.com/privacy"}]}' />
+    <h1 class="text-3xl md:text-4xl tracking-tight leading-tight font-bold">Privacy Policy</h1>
+      <p class="mt-4 text-sm text-[var(--color-text-secondary)]">Last updated: August 2026</p>
+
+      <div class="mt-8 space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Our Privacy Promise</h2>
+          <p>AudioExtractor is built on a fundamental principle: <strong>your files should never leave your device.</strong> Unlike traditional online converters that upload your video to a remote server, all processing happens locally in your browser using WebAssembly technology. We have no servers that process, store, or transmit your files.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Data We Collect</h2>
+          <p><strong>We collect no personal data.</strong> AudioExtractor does not use cookies, analytics trackers, or any form of user identification. There are no user accounts, no signups, and no way for us to identify individual users.</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>No cookies placed on your device</li>
+            <li>No analytics or tracking scripts</li>
+            <li>No IP address logging</li>
+            <li>No user behavior monitoring</li>
+            <li>No third-party data sharing</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">How Your Files Are Processed</h2>
+          <p>When you use AudioExtractor, your video file is read directly into your browser's memory. The FFmpeg audio engine, compiled to WebAssembly, runs entirely on your device. The resulting audio file is saved directly to your downloads folder. At no point does your file travel over the network to any server.</p>
+          <p class="mt-2">This architecture means we physically cannot access your files — there is no server to receive them. Even if we wanted to see your content, we could not. The processing pipeline is entirely client-side.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Service Worker & Caching</h2>
+          <p>AudioExtractor uses a service worker to enable offline functionality (PWA). This worker caches the application shell — the HTML, CSS, JavaScript, and WebAssembly files needed to run the tool. It does not cache any of your personal files. The cache is stored locally on your device and can be cleared through your browser settings.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Third-Party Services</h2>
+          <p>This website uses Fontshare (by Indian Type Foundry) for font delivery. Fontshare may receive standard HTTP request data (such as your IP address and browser user agent) when fetching font files. We do not share any additional data with Fontshare or any other third party.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Contact</h2>
+          <p>Learn more about <a href="/about" class="text-[var(--color-accent)] hover:underline">how AudioExtractor works</a> or try the <a href="/" class="text-[var(--color-accent)] hover:underline">free audio extractor</a>. For detailed format information, see our <a href="/formats" class="text-[var(--color-accent)] hover:underline">audio format guide</a>.</p>
+          <p class="mt-3">If you have questions about this privacy policy, contact us at <a href="/contact" class="text-[var(--color-accent)] hover:underline">our contact page</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

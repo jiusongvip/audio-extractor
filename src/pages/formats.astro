@@ -1,0 +1,459 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Audio Format Guide - MP3 WAV AAC FLAC OGG | AudioExtractor"
+  description="Complete guide to audio file formats. Compare MP3, WAV, AAC, FLAC, OGG, M4A, WMA, and OPUS. Learn which format to use for music, podcasts, video editing, and archiving. Bitrate, quality, and compatibility explained."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "Audio File Formats Guide", "item": "https://audio-extractor.com/formats"}]}' />
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": ["Article", "FAQPage"],
+  "headline": "Audio File Formats Guide: MP3, WAV, AAC, FLAC, OGG, OPUS",
+  "description": "Complete guide to every audio file format. Learn the differences between lossy and lossless compression, when to use each format, and how to get the best quality for your use case.",
+  "author": { "@type": "Organization", "name": "AudioExtractor" },
+  "publisher": { "@type": "Organization", "name": "AudioExtractor", "url": "https://audio-extractor.com/" },
+  "mainEntity": [
+    {"@type": "Question","name": "What is the difference between MP3 and WAV?","acceptedAnswer": {"@type": "Answer","text": "MP3 is a lossy compressed format that reduces file size by removing inaudible sounds. WAV is uncompressed and lossless, preserving every bit of the original audio. MP3 files are ~2 MB/minute at 256 kbps; WAV files are ~10 MB/minute. MP3 is for everyday playback; WAV is for professional editing and archiving."}},
+    {"@type": "Question","name": "Which audio format has the best quality?","acceptedAnswer": {"@type": "Answer","text": "WAV and FLAC both provide perfect, lossless quality. WAV is uncompressed and largest (~10 MB/min). FLAC is losslessly compressed (~5 MB/min) and provides mathematically identical quality to WAV. For lossy formats, AAC and OPUS generally outperform MP3 at the same bitrate."}},
+    {"@type": "Question","name": "What bitrate should I choose for MP3?","acceptedAnswer": {"@type": "Answer","text": "Use 320 kbps for music and critical listening, 256 kbps for general use, 192 kbps for casual listening, and 128 kbps for podcasts and voice recordings. Higher bitrates preserve more detail but create larger files."}},
+    {"@type": "Question","name": "Is FLAC better than MP3?","acceptedAnswer": {"@type": "Answer","text": "FLAC is lossless and mathematically identical to the original source. MP3 is lossy and discards some audio data. FLAC files are larger (~5 MB/min vs ~2 MB/min for 320 kbps MP3). FLAC is better for archiving and audiophile listening; MP3 is better for portable devices and sharing."}},
+    {"@type": "Question","name": "What format should I use for music extraction?","acceptedAnswer": {"@type": "Answer","text": "For most users, extract music to MP3 at 320 kbps with stereo output. This produces files indistinguishable from the original for human ears while maintaining universal compatibility. For professional editing or archiving, use WAV or FLAC."}},
+    {"@type": "Question","name": "What is the difference between lossy and lossless audio?","acceptedAnswer": {"@type": "Answer","text": "Lossy compression (MP3, AAC, OGG) permanently removes audio data the human ear cannot easily detect to reduce file size. Lossless compression (WAV, FLAC) preserves every bit of the original audio. Lossy files are smaller but cannot be restored to original quality. Lossless files are larger but perfect copies."}},
+    {"@type": "Question","name": "Which audio format is best for video editing?","acceptedAnswer": {"@type": "Answer","text": "WAV at 48 kHz is the professional standard for video editing. It provides uncompressed, frame-accurate audio that syncs perfectly with video timelines in Premiere Pro, Final Cut Pro, and DaVinci Resolve. Avoid lossy formats during editing to prevent generational quality loss."}},
+    {"@type": "Question","name": "Can I convert between audio formats without losing quality?","acceptedAnswer": {"@type": "Answer","text": "Converting between lossless formats (WAV to FLAC and vice versa) causes zero quality loss. Converting from lossless to lossy (WAV to MP3) loses some quality permanently. Converting between lossy formats (MP3 to AAC) causes additional quality loss. Always convert from the highest-quality source available."}}
+  ]
+}' />
+    <a href="/" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors mb-8">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L5 7l4 4"/></svg>
+      Back to Extractor
+    </a>
+
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-5xl tracking-tighter leading-[1.05] font-bold">Audio File Formats: The Complete Guide</h1>
+      <p class="mt-4 text-lg text-[var(--color-text-secondary)] leading-relaxed">Every audio format explained. Compare MP3, WAV, AAC, FLAC, OGG, M4A, WMA, and OPUS to pick the right format for your needs - whether extracting music, editing video, archiving recordings, or compressing for the web.</p>
+
+      <!-- Quick Reference Table -->
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">Format Comparison at a Glance</h2>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b-2 border-[var(--color-border)]">
+                <th class="text-left py-3 pr-4 font-bold">Format</th>
+                <th class="text-left py-3 px-4 font-bold">Type</th>
+                <th class="text-left py-3 px-4 font-bold">Compression</th>
+                <th class="text-left py-3 px-4 font-bold">Quality</th>
+                <th class="text-left py-3 px-4 font-bold">File Size</th>
+                <th class="text-left py-3 px-4 font-bold">Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold text-[var(--color-accent)]">MP3</td>
+                <td class="py-3 px-4">Lossy</td>
+                <td class="py-3 px-4">High</td>
+                <td class="py-3 px-4">Good–Excellent</td>
+                <td class="py-3 px-4">~1–2.4 MB/min</td>
+                <td class="py-3 px-4">Music, universal playback</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold text-amber-600">WAV</td>
+                <td class="py-3 px-4">Lossless</td>
+                <td class="py-3 px-4">None</td>
+                <td class="py-3 px-4">Perfect</td>
+                <td class="py-3 px-4">~10 MB/min</td>
+                <td class="py-3 px-4">Professional editing, archiving</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold text-purple-600">AAC</td>
+                <td class="py-3 px-4">Lossy</td>
+                <td class="py-3 px-4">High</td>
+                <td class="py-3 px-4">Good–Excellent</td>
+                <td class="py-3 px-4">~0.8–1.9 MB/min</td>
+                <td class="py-3 px-4">Apple devices, streaming</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold text-emerald-600">FLAC</td>
+                <td class="py-3 px-4">Lossless</td>
+                <td class="py-3 px-4">Moderate</td>
+                <td class="py-3 px-4">Perfect</td>
+                <td class="py-3 px-4">~5 MB/min</td>
+                <td class="py-3 px-4">Audiophile storage, archiving</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold text-orange-600">OGG</td>
+                <td class="py-3 px-4">Lossy</td>
+                <td class="py-3 px-4">High</td>
+                <td class="py-3 px-4">Good–Excellent</td>
+                <td class="py-3 px-4">~0.8–1.9 MB/min</td>
+                <td class="py-3 px-4">Open-source projects, gaming</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold">M4A</td>
+                <td class="py-3 px-4">Lossy/Lossless</td>
+                <td class="py-3 px-4">High</td>
+                <td class="py-3 px-4">Good–Perfect</td>
+                <td class="py-3 px-4">Varies</td>
+                <td class="py-3 px-4">Apple ecosystem</td>
+              </tr>
+              <tr class="border-b">
+                <td class="py-3 pr-4 font-bold">WMA</td>
+                <td class="py-3 px-4">Lossy/Lossless</td>
+                <td class="py-3 px-4">High</td>
+                <td class="py-3 px-4">Good–Perfect</td>
+                <td class="py-3 px-4">Varies</td>
+                <td class="py-3 px-4">Windows legacy</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-bold">OPUS</td>
+                <td class="py-3 px-4">Lossy</td>
+                <td class="py-3 px-4">Very High</td>
+                <td class="py-3 px-4">Excellent</td>
+                <td class="py-3 px-4">~0.5–1.5 MB/min</td>
+                <td class="py-3 px-4">VoIP, streaming, web</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Lossy vs Lossless -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Lossy vs Lossless: What is the Difference?</h2>
+        <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">The fundamental divide in audio formats is between lossy and lossless compression.</p>
+
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+            <h3 class="font-bold text-amber-800 text-lg">Lossy Compression</h3>
+            <p class="mt-2 text-sm text-amber-700 leading-relaxed">Lossy formats reduce file size by permanently removing audio data the human ear cannot easily detect. The trade-off: smaller files, but some quality is lost forever. Once audio is compressed to a lossy format, the removed data cannot be recovered.</p>
+            <p class="mt-2 text-sm text-amber-700 font-semibold">Examples: MP3, AAC, OGG, OPUS, WMA (lossy)</p>
+            <p class="mt-2 text-sm text-amber-700"><span class="font-semibold">Use when:</span> You need small files for portable devices, streaming, or sharing. The quality loss is imperceptible at high bitrates.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-green-50 border border-green-200">
+            <h3 class="font-bold text-green-800 text-lg">Lossless Compression</h3>
+            <p class="mt-2 text-sm text-green-700 leading-relaxed">Lossless formats preserve every bit of the original audio. They compress the data without discarding anything - like a ZIP file for audio. The file can be decompressed back to a bit-perfect copy of the original.</p>
+            <p class="mt-2 text-sm text-green-700 font-semibold">Examples: WAV, FLAC, ALAC (M4A lossless), WMA Lossless</p>
+            <p class="mt-2 text-sm text-green-700"><span class="font-semibold">Use when:</span> You need maximum quality for editing, archiving, or professional production. Best used as a source format before encoding to lossy for distribution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deep Dive: Each Format -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Format Deep Dive</h2>
+
+        <!-- MP3 -->
+        <div class="mt-8 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold text-[var(--color-accent)]">MP3 (MPEG-1 Audio Layer 3)</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">MP3 is the most widely supported audio format in history. Released in 1993, it revolutionized how people consume music by making files small enough to download over dial-up internet. Every device manufactured in the last 25 years plays MP3 files.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Typical Bitrates</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">128 kbps (good) · 192 kbps (better) · 256 kbps (great) · 320 kbps (maximum)</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compatibility</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Every phone, computer, car stereo, smart speaker, and DJ controller</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to MP3</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Music playlists, ringtones, podcasts, sharing with anyone</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Avoid When</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Professional audio editing, archival preservation</p>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-2"><a href="/to-mp3" class="px-3 py-1.5 bg-[var(--color-accent)] text-white rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity">Extract to MP3</a></div>
+        </div>
+
+        <!-- WAV -->
+        <div class="mt-4 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold text-amber-600">WAV (Waveform Audio File Format)</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">WAV is the raw, uncompressed audio format developed by Microsoft and IBM. A WAV file contains the exact digital audio signal with no compression, no quality loss, and no processing. It is the standard interchange format in professional audio and video production.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Quality</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Bit-perfect identical to the source. No loss, no artifacts.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">File Size</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">~10 MB per minute for CD-quality stereo (44.1 kHz, 16-bit)</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to WAV</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Video editing (Premiere, Final Cut), music production, archiving</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Avoid When</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Sharing online, mobile playback, limited storage</p>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-2"><a href="/" class="px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity">Extract Audio Now</a></div>
+        </div>
+
+        <!-- WAV Use Cases -->
+        <div class="mt-6">
+          <h4 class="text-lg font-bold">When to Extract to WAV</h4>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-xs">Professional DAW Editing</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">WAV works natively in Pro Tools, Logic Pro, Ableton, and FL Studio without transcoding.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-xs">Archival Storage</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Preserve audio in uncompressed quality. Convert to any format later without generational loss.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-xs">Sample & Beat Production</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Extract clean, uncompressed samples from video for beatmaking and sound design.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-xs">Video Post-Production</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Extract at 48 kHz for perfect sync with video in Premiere, Final Cut, DaVinci Resolve.</p></div>
+          </div>
+        </div>
+
+        <!-- AAC -->
+        <div class="mt-4 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold text-purple-600">AAC (Advanced Audio Coding)</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">AAC is the successor to MP3, designed by the same organization (MPEG) to deliver better sound quality at the same bitrate. At 256 kbps, AAC is perceptually indistinguishable from the original source for most listeners. It is the default audio format for YouTube, Apple Music, Netflix, and most modern streaming platforms.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Quality vs MP3</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">10-15% better quality than MP3 at the same bitrate. At 128 kbps, AAC is roughly equivalent to MP3 at 192 kbps.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compatibility</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Excellent on Apple devices, Android, modern browsers, game consoles. Not supported on older MP3 players or very old car stereos.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Typical Bitrates</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">96 kbps (voice) · 128 kbps (good) · 256 kbps (transparent). Apple Music streams at 256 kbps AAC.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to AAC</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Apple ecosystem users, streaming uploads, web embedding. Best quality for iPhone/iPad/Mac users.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Avoid When</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Need universal legacy device support, maximum cross-platform compatibility (use MP3 instead).</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Key Advantage</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Better efficiency than MP3: smaller files at equivalent quality, or better quality at equivalent file size. The modern standard for streaming audio.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLAC -->
+        <div class="mt-4 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold text-emerald-600">FLAC (Free Lossless Audio Codec)</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">FLAC provides mathematically lossless audio quality at roughly 50-60% of WAV file size. It compresses audio without discarding any data — similar to how ZIP compresses documents. When decoded, a FLAC file produces a bit-perfect copy of the original audio. It also supports rich metadata including artist, album, cover art, and track numbers.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compression</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Lossless — mathematically identical to the source when decoded. Typically 50-60% of WAV size depending on audio complexity.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">File Size</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">~5 MB per minute. Varies by content: simple speech compresses more, complex orchestral music compresses less.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to FLAC</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Music archiving, Hi-Fi systems, Plex/Roon media servers, audiophile collections. The gold standard for lossless music libraries.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compatibility</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">VLC, Plex, Foobar2000, high-end audio players, Android. Not natively supported on iTunes/iPhone without third-party apps. Most modern car stereos support FLAC.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Key Advantage</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Perfect quality at half the storage cost of WAV. Open format with no patent restrictions. Rich metadata support for organized music libraries.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">FLAC vs WAV</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Identical audio quality. FLAC is smaller and supports metadata. WAV has broader editing software compatibility. For archiving, FLAC is preferred. For active editing, WAV is preferred.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold text-orange-600">OGG (Ogg Vorbis)</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">OGG Vorbis is a fully open-source, patent-free audio format. It delivers quality comparable to AAC at similar bitrates. It is widely used in video games (via engines like Unity and Unreal), open-source software projects, and platforms that prefer to avoid patent-encumbered codecs. The OGG container can also hold the more modern OPUS codec.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Licensing</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Completely free and open-source. No royalties, no patents, no licensing fees. Public domain specification.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compatibility</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Android, Linux, Firefox, Chrome, gaming platforms (Steam, consoles). Not supported on iOS or older Apple hardware natively.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to OGG</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Game audio assets, open-source projects, web embedding, Linux environments. Good choice for indie game development.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Quality at 192 kbps</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Transparent for most listeners. Slightly better than MP3 at equivalent bitrates. Excellent for game soundtracks and ambient audio.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Note</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">OPUS (in OGG container) is the newer, technically superior alternative if your target platform supports it. Vorbis is more widely compatible with older game engines.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Avoid When</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Targeting Apple device users, sharing with non-technical users, maximum universal playback (use MP3).</p>
+            </div>
+          </div>
+        </div>
+        <!-- OPUS -->
+        <div class="mt-4 p-6 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-xl font-bold">OPUS</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">OPUS is the most technologically advanced lossy audio codec available today. Standardized by the IETF in 2012, it outperforms MP3, AAC, and Vorbis at every bitrate while maintaining extremely low latency. It is the mandatory-to-implement codec for WebRTC and is used by Discord, WhatsApp, YouTube, Netflix, and Spotify for voice and streaming. OPUS handles both music and speech exceptionally well in a single codec.</p>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Quality</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Transparent at 128 kbps for most content. Excellent even at 64 kbps. Outperforms MP3 by a significant margin at every bitrate.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Latency</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">5–66.5 ms algorithmic delay. The best real-time audio codec. Ideal for VoIP, live streaming, and interactive applications.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">When to Extract to OPUS</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Web streaming, VoIP applications, Discord bots, efficient high-quality storage. Best quality-to-size ratio of any audio format.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Compatibility</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Modern browsers, Android, VLC, Discord, WhatsApp. Limited support on Apple devices and older hardware. Growing adoption in gaming.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Key Advantage</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">Truly universal codec: handles voice and music, low and high bitrates, real-time and file-based use cases, all in one format.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[var(--color-text-primary)]">Bitrate Range</p>
+              <p class="text-[var(--color-text-secondary)] mt-0.5">6–510 kbps. Adaptive bitrate: automatically adjusts quality based on network conditions in streaming scenarios.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Container vs Codec -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Container vs Codec: What Is the Difference?</h2>
+        <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">One of the most common sources of confusion in audio formats is the distinction between a container and a codec. Understanding this difference is essential for choosing the right extraction settings.</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+            <h3 class="font-bold text-blue-800 text-lg">Codec (Coder-Decoder)</h3>
+            <p class="mt-2 text-sm text-blue-700 leading-relaxed">The codec is the <span class="font-semibold">compression algorithm</span> that encodes and decodes audio data. It determines how the raw audio signal is compressed and what quality is preserved. Think of the codec as the language the audio is written in.</p>
+            <p class="mt-2 text-sm text-blue-700"><span class="font-semibold">Examples:</span> MP3, AAC, FLAC, OPUS, Vorbis, PCM</p>
+            <p class="mt-2 text-sm text-blue-700"><span class="font-semibold">Key fact:</span> When you choose "MP3" as the output format, you are choosing both a codec (MP3 compression) and a container (.mp3 file). MP3 is unusual in being both.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+            <h3 class="font-bold text-purple-800 text-lg">Container (File Format)</h3>
+            <p class="mt-2 text-sm text-purple-700 leading-relaxed">The container is the <span class="font-semibold">file wrapper</span> that holds the audio data (and optionally video, subtitles, and metadata). It determines the file extension and how data streams are organized inside the file. Think of the container as the box that holds the audio.</p>
+            <p class="mt-2 text-sm text-purple-700"><span class="font-semibold">Examples:</span> .mp4, .mov, .mkv, .ogg, .m4a, .wav</p>
+            <p class="mt-2 text-sm text-purple-700"><span class="font-semibold">Key fact:</span> A .m4a file (container) typically contains AAC audio (codec), but could also contain ALAC lossless audio. The file extension does not guarantee the codec inside.</p>
+          </div>
+        </div>
+        <div class="mt-6 p-5 rounded-2xl border border-[var(--color-border)]">
+          <h3 class="text-lg font-bold">Why This Matters for Audio Extraction</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">When you extract audio from a video, the source video has a container (e.g., .mp4 or .mov) that holds separate video and audio codec streams. The extraction process: (1) opens the container, (2) locates the audio stream, (3) decodes it from its original codec (e.g., AAC), and (4) re-encodes it into your chosen output format (e.g., MP3). The original container is irrelevant to the output — only the audio codec and its quality matter.</p>
+          <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed"><span class="font-semibold">Practical takeaway:</span> An iPhone video (.mov container with AAC audio) and a YouTube download (.mp4 container with AAC audio) produce identical audio quality when extracted to MP3 at the same settings — because the audio codec inside both containers is the same.</p>
+        </div>
+      </section>
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Which Format Should You Choose?</h2>
+        <div class="mt-6 space-y-4">
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">🎵 &quot;I want to listen to music on any device&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold text-[var(--color-accent)]">MP3, 320 kbps.</span> Universal playback on every device ever made. At 320 kbps, you cannot hear the compression.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">🎬 &quot;I am editing a video in Premiere Pro or Final Cut&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold text-amber-600">WAV, 48 kHz.</span> Uncompressed audio syncs perfectly with video. This is the professional standard.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">📦 &quot;I am archiving audio and cannot afford any quality loss&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold text-emerald-600">FLAC, 48 kHz.</span> Bit-perfect quality at half the size of WAV. Ideal for long-term storage.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">🎙️ &quot;I am making a podcast or recording voice&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold text-[var(--color-accent)]">MP3, 128 kbps Mono.</span> Perfect speech clarity in the smallest possible file. Every podcast app supports it.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">🍎 &quot;I only use Apple devices&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold text-purple-600">AAC, 256 kbps.</span> Best quality with native support on iPhone, iPad, Mac, and Apple Watch.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--color-border)]">
+            <p class="font-bold text-sm">🌐 &quot;I need the best quality for the web&quot;</p>
+            <p class="mt-1 text-sm text-[var(--color-text-secondary)]"><span class="font-bold">OPUS, 128 kbps.</span> Unmatched quality-to-size ratio. The modern web audio standard.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bitrate Guide -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Understanding Bitrate</h2>
+        <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">Bitrate (measured in kbps - kilobits per second) determines how much data is used to represent one second of audio. Higher bitrates mean better quality and larger files. Here is what each bitrate level means for lossy formats like MP3 and AAC:</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b-2 border-[var(--color-border)]">
+                <th class="text-left py-3 pr-4 font-bold">Bitrate</th>
+                <th class="text-left py-3 px-4 font-bold">Quality Level</th>
+                <th class="text-left py-3 px-4 font-bold">File Size/min</th>
+                <th class="text-left py-3 px-4 font-bold">Best Use</th>
+                <th class="text-left py-3 px-4 font-bold">Audible Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">64 kbps</td><td class="py-3 px-4">Low</td><td class="py-3 px-4">~0.48 MB</td><td class="py-3 px-4">Audiobooks, low-bandwidth streaming</td><td class="py-3 px-4">Clearly noticeable on music</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">96 kbps</td><td class="py-3 px-4">Acceptable</td><td class="py-3 px-4">~0.72 MB</td><td class="py-3 px-4">Podcasts, voice recordings</td><td class="py-3 px-4">Subtle on speech, obvious on music</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">128 kbps</td><td class="py-3 px-4">Good</td><td class="py-3 px-4">~0.96 MB</td><td class="py-3 px-4">Casual listening, old devices</td><td class="py-3 px-4">Minor artifacts on complex music</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">192 kbps</td><td class="py-3 px-4">Very Good</td><td class="py-3 px-4">~1.44 MB</td><td class="py-3 px-4">General music listening</td><td class="py-3 px-4">Most people cannot tell the difference</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">256 kbps</td><td class="py-3 px-4">Excellent</td><td class="py-3 px-4">~1.92 MB</td><td class="py-3 px-4">High quality streaming, AAC standard</td><td class="py-3 px-4">Perceptually transparent for most</td></tr>
+              <tr><td class="py-3 pr-4 font-bold">320 kbps</td><td class="py-3 px-4">Maximum MP3</td><td class="py-3 px-4">~2.4 MB</td><td class="py-3 px-4">Audiophile MP3, DJ libraries</td><td class="py-3 px-4">Indistinguishable from source</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-sm text-[var(--color-text-secondary)] leading-relaxed"><span class="font-semibold text-[var(--color-text-primary)]">Pro tip:</span> Sample rate and bitrate are different things. Sample rate (44.1 kHz, 48 kHz) determines the frequency range - how high the audio can go. Bitrate determines the accuracy within that range. A high bitrate at 44.1 kHz sounds better than a low bitrate at 48 kHz.</p>
+      </section>
+
+      <!-- Audio Format FAQ -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Audio Format FAQ</h2>
+        <div class="mt-6 space-y-1">
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors" open>
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">What is the difference between MP3 and WAV?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">MP3 is a lossy compressed format that reduces file size by removing inaudible sounds using psychoacoustic modeling. WAV is an uncompressed, lossless format that preserves every bit of the original audio. MP3 files are approximately 1-2.4 MB per minute at common bitrates; WAV files are approximately 10 MB per minute at CD quality (44.1 kHz, 16-bit stereo). Use MP3 for everyday playback and sharing; use WAV for professional editing, archiving, and when you cannot afford any quality loss.</div>
+          </details>
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Which audio format has the best quality?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">For objective, mathematical quality: WAV and FLAC are tied for best, as both are lossless and produce bit-perfect output identical to the source. WAV is uncompressed (largest files), while FLAC is losslessly compressed (50-60% of WAV size). For lossy formats: OPUS generally outperforms AAC, which in turn outperforms MP3 at the same bitrate. However, at high bitrates (256+ kbps), the differences between modern lossy codecs are imperceptible to human ears.</div>
+          </details>
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">What audio format should I use for my specific use case?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed"><span class="font-bold">Music library:</span> MP3 320 kbps or FLAC. <span class="font-bold">Video editing:</span> WAV 48 kHz. <span class="font-bold">Podcast/voice:</span> MP3 128 kbps mono. <span class="font-bold">Archiving:</span> FLAC. <span class="font-bold">Apple devices:</span> AAC 256 kbps. <span class="font-bold">Gaming:</span> OGG or OPUS. <span class="font-bold">Web streaming:</span> OPUS. <span class="font-bold">DJ/library:</span> MP3 320 kbps. See the decision flowchart above for detailed guidance based on your specific scenario.</div>
+          </details>
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Can I convert between audio formats without losing quality?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Converting between lossless formats (WAV to FLAC, FLAC to WAV) causes zero quality loss — the audio data is mathematically identical before and after. Converting from a lossless format to a lossy format (WAV to MP3) permanently loses some quality during compression. Converting between lossy formats (MP3 to AAC, AAC to OGG) causes additional quality loss from re-compression — this is known as generation loss. Always convert from the highest-quality source available, and avoid chaining multiple lossy conversions.</div>
+          </details>
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">What sample rate and bit depth should I use?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed"><span class="font-bold">Sample rate:</span> 44.1 kHz for music and CD-compatible audio. 48 kHz for video production and film. Match your source sample rate when possible to avoid resampling. <span class="font-bold">Bit depth:</span> 16-bit for distribution and playback (CD standard). 24-bit for professional recording and editing. For MP3 extraction, bit depth is not a user setting — the encoder handles it automatically based on the chosen bitrate. Higher sample rates capture higher frequencies; higher bit depths capture more dynamic range.</div>
+          </details>
+          <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+            <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Why does my audio file sound different after conversion?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">If the output sounds noticeably worse, the most common cause is a bitrate that is too low for the source quality. Check that your output bitrate matches or exceeds the source audio bitrate. Other causes: resampling to a lower sample rate (48 to 22.05 kHz), converting stereo to mono, or chaining multiple lossy conversions. For the best quality: always extract from the original source, use a high bitrate (256-320 kbps for music), keep the original sample rate, and use stereo output for music.</div>
+          </details>
+        </div>
+      </section>
+      <div class="mt-12 p-6 rounded-2xl bg-[var(--color-accent-light)]/30 border border-[var(--color-accent)]/20">
+        <h2 class="text-lg font-bold">Ready to Extract Audio?</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-secondary)]">Use our free tool to extract audio in any format. No upload, no signup, instant processing on your device.</p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="/" class="px-5 py-2.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-xl font-semibold text-sm transition-all">Start Extracting</a>
+          <a href="/to-mp3" class="px-5 py-2.5 border hover:bg-[var(--color-surface-hover)] rounded-xl font-semibold text-sm transition-all">To MP3</a>
+          <a href="/batch" class="px-5 py-2.5 border hover:bg-[var(--color-surface-hover)] rounded-xl font-semibold text-sm transition-all">Batch Extract</a>
+          <a href="/blog/mp4-to-mp3" class="px-5 py-2.5 border hover:bg-[var(--color-surface-hover)] rounded-xl font-semibold text-sm transition-all">MP4 to MP3 Guide</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Terms of Service — AudioExtractor"
+  description="Terms of service for AudioExtractor. Free audio extraction tool with client-side processing. No account, no upload."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-3xl">
+      
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://audio-extractor.com/terms"}]}' />
+    <h1 class="text-3xl md:text-4xl tracking-tight leading-tight font-bold">Terms of Service</h1>
+      <p class="mt-4 text-sm text-[var(--color-text-secondary)]">Last updated: August 2026</p>
+
+      <div class="mt-8 space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Acceptance of Terms</h2>
+          <p>By using AudioExtractor ("the Service"), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Service Description</h2>
+          <p>AudioExtractor is a free, client-side audio extraction tool that processes video files locally in your browser. The Service does not upload, store, or transmit your files to any server. All audio processing is performed on your own device using WebAssembly technology.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">User Responsibilities</h2>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>You are responsible for ensuring you have the right to process the files you use with the Service.</li>
+            <li>You agree not to use the Service for any unlawful purpose or in violation of copyright or intellectual property rights.</li>
+            <li>You acknowledge that the Service runs in your browser and that performance depends on your device's hardware capabilities.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Intellectual Property</h2>
+          <p>The AudioExtractor name, logo, website design, and original code are the property of AudioExtractor. The Service is built on open-source technologies including FFmpeg, which is used under its respective open-source license. You retain all rights to the files you process through the Service.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Disclaimer of Warranties</h2>
+          <p>The Service is provided "as is" without warranties of any kind, either express or implied. We do not guarantee that the Service will be uninterrupted, error-free, or compatible with all file formats or devices.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Limitation of Liability</h2>
+          <p>To the fullest extent permitted by law, AudioExtractor shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service. Since processing happens on your device, you are responsible for backing up original files before processing.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Related Pages</h2>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><a href="/privacy" class="text-[var(--color-accent)] hover:underline">Privacy Policy</a> — how we handle your data</li>
+            <li><a href="/about" class="text-[var(--color-accent)] hover:underline">About AudioExtractor</a> — who we are and how the tool works</li>
+            <li><a href="/" class="text-[var(--color-accent)] hover:underline">Audio Extractor</a> — the free tool</li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mb-3">Changes to Terms</h2>
+          <p>We may update these terms from time to time. Continued use of the Service after changes constitutes acceptance of the updated terms.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "name": "AudioExtractor - Extract Audio from Video",
+  "short_name": "AudioExtractor",
+  "description": "Free, private audio extractor. Extract audio from video instantly, no upload required. All processing happens on your device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafbfc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

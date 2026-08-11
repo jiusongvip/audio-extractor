@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="How to Extract Music from Any Video | AudioExtractor"
+  description="Extract songs, background music, and soundtrack audio from video files in the highest possible quality. Step-by-step guide with format, bitrate, and quality recommendations."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-3xl mx-auto">
+      <a href="/" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors mb-6"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L5 7l4 4"/></svg>Back to Extractor</a>
+      <article>
+        <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "Article", "headline": "How to Extract Music and Songs from Any Video", "description": "Extract songs, background music, and soundtrack audio from video files. Get the highest possible quality for your music collection.", "datePublished": "2026-08-01", "dateModified": "2026-08-11", "author": {"@type": "Organization", "name": "AudioExtractor"}, "publisher": {"@type": "Organization", "name": "AudioExtractor", "url": "https://audio-extractor.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://audio-extractor.com/blog/extract-music-from-video"}}' />
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Extract Music from Video", "item": "https://audio-extractor.com/blog/extract-music-from-video"}]}' />
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name": "What bitrate should I use for extracting music?","acceptedAnswer": {"@type": "Answer","text": "Use 320 kbps MP3 for maximum quality with universal compatibility. For archiving or editing, use WAV (lossless, ~10 MB/min) or FLAC (lossless, ~5 MB/min). Classical and jazz with wide dynamic range benefit most from 320 kbps or lossless formats."}},
+    {"@type": "Question","name": "Does extracting music from compressed video hurt quality?","acceptedAnswer": {"@type": "Answer","text": "It depends on the source. Social media videos already have compressed audio (AAC 64-128 kbps). Extracting to 320 kbps MP3 will not recover lost quality but prevents further degradation. Use original camera footage for best results."}},
+    {"@type": "Question","name": "Can I extract individual songs from a concert video?","acceptedAnswer": {"@type": "Answer","text": "Yes. Use the trim feature to set start and end times for each song. Note timestamps during playback, then run separate extraction jobs with each timestamp range. For a 2-hour concert, expect 15-25 individual extractions depending on the number of songs."}},
+    {"@type": "Question","name": "What format should I use for DJ software?","acceptedAnswer": {"@type": "Answer","text": "MP3 at 320 kbps is the standard format for DJ pools and works in Rekordbox, Serato, Traktor, and all major DJ software. WAV at 44.1 or 48 kHz is also widely supported. Avoid lower bitrates as club sound systems expose compression artifacts."}},
+    {"@type": "Question","name": "How do I tag extracted music files?","acceptedAnswer": {"@type": "Answer","text": "Use a tag editor like Mp3tag (Windows), Kid3 (cross-platform), or MusicBrainz Picard to add artist, title, album, year, and genre metadata. Properly tagged files are recognized by music players, DJ software, and streaming services. Organize by source folder for easy reference."}}
+  ]
+}' />
+      
+        <div class="flex items-center gap-3 mb-4"><span class="px-2.5 py-1 bg-[var(--color-accent-light)] text-[var(--color-accent)] rounded-lg text-xs font-semibold">How-To</span><span class="text-xs text-[var(--color-text-tertiary)]">Updated Aug 2026</span><span class="text-xs text-[var(--color-text-tertiary)]">&middot; By <span class="font-semibold text-[var(--color-text-primary)]">AudioExtractor Team</span></span></div>
+        <h1 class="text-3xl md:text-4xl tracking-tight leading-tight font-bold">How to Extract Music and Songs from Any Video</h1>
+        <p class="mt-4 text-lg text-[var(--color-text-secondary)] leading-relaxed">Extract songs, background music, and soundtrack audio from video files. Get the highest possible quality for your music collection.</p>
+
+        <div class="mt-8 space-y-6 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+          <p>You came across a video with an amazing song, a live performance clip, or background music you want to save. Extracting music from video preserves the audio as a standalone file you can play on any device, add to playlists, or use in audio software.</p>
+          <p>Extracting music requires different settings than extracting speech. Music demands higher bitrates, stereo output, and careful format selection to preserve the richness of the original recording. This guide covers the best practices for music extraction.</p>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Step-by-Step: Extract Music from Video</h2>
+          <div class="space-y-3 mt-3">
+            <div class="flex gap-3"><span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">1</span><div><p class="font-semibold text-[var(--color-text-primary)]">Upload your video</p><p class="mt-0.5">Drag the video file containing the music. Works with MP4, MOV, MKV, WebM, and more. The file stays on your device — no upload to any server.</p></div></div>
+            <div class="flex gap-3"><span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">2</span><div><p class="font-semibold text-[var(--color-text-primary)]">Select highest quality settings</p><p class="mt-0.5">For music, choose MP3 at 320 kbps with stereo output. This preserves full musical detail. Alternatively, choose WAV for completely lossless extraction — about 10 MB per minute but zero quality loss.</p></div></div>
+            <div class="flex gap-3"><span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">3</span><div><p class="font-semibold text-[var(--color-text-primary)]">Trim to the song section (optional)</p><p class="mt-0.5">If the music only plays during part of the video, set start and end times to extract just that section. No need to download the entire audio track if you only want a specific song.</p></div></div>
+            <div class="flex gap-3"><span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">4</span><div><p class="font-semibold text-[var(--color-text-primary)]">Preview and download</p><p class="mt-0.5">Listen to the extracted audio directly in your browser before downloading. Confirm the quality is what you expect, then save the file.</p></div></div>
+          </div>
+          <a href="/" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-xl font-semibold text-sm transition-all active:scale-[0.98]">Extract Music Now</a>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Why 320 kbps MP3 Is the Sweet Spot for Music</h2>
+          <p>Music contains a wider frequency range and more dynamic variation than speech. At lower bitrates (128-192 kbps), compression artifacts become noticeable: metallic-sounding cymbals, muddy bass, collapsed stereo image. At 320 kbps, these artifacts vanish entirely for human listeners on any equipment — from smartphone earbuds to high-end studio monitors.</p>
+          <p>Multiple double-blind listening tests (ABX testing) have consistently shown that even trained audio engineers cannot reliably distinguish 320 kbps MP3 from the original uncompressed source. For all practical purposes, 320 kbps MP3 is transparent.</p>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">When to Use WAV Instead</h2>
+          <p>If you plan to edit the extracted audio — applying effects, EQ, or compression — use WAV. WAV is uncompressed, so every edit operation works on the full original data without accumulating generational quality loss. Once editing is complete, you can export the final version as MP3 for distribution.</p>
+          <p>FLAC offers a middle ground: lossless quality like WAV, but at roughly 50-60% the file size. FLAC is the preferred format for audiophiles who want perfect quality without the storage overhead of WAV.</p>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Music vs Speech Extraction Settings</h2>
+          <div class="overflow-x-auto mt-3"><table class="w-full text-sm"><thead><tr class="border-b"><th class="text-left py-3 pr-4 font-semibold">Setting</th><th class="text-left py-3 pr-4 font-semibold">For Music</th><th class="text-left py-3 pr-4 font-semibold">For Speech</th></tr></thead><tbody>
+            <tr class="border-b"><td class="py-3 pr-4 font-medium">Format</td><td class="py-3 pr-4">MP3 320 kbps or WAV</td><td class="py-3 pr-4">MP3 128 kbps</td></tr>
+            <tr class="border-b"><td class="py-3 pr-4 font-medium">Channels</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">Mono (saves 50% size)</td></tr>
+            <tr class="border-b"><td class="py-3 pr-4 font-medium">Sample Rate</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4">22.05 kHz or 44.1 kHz</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">File Size</td><td class="py-3 pr-4">~2.4 MB/min (MP3)</td><td class="py-3 pr-4">~0.96 MB/min (MP3)</td></tr>
+          </tbody></table></div>
+
+          
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Choosing the Best Format for Music Extraction</h2>
+          <p>Different output formats are suitable for different music extraction scenarios:</p>
+          <div class="overflow-x-auto mt-3">
+            <table class="w-full text-sm"><thead><tr class="border-b"><th class="text-left py-3 pr-4 font-semibold">Scenario</th><th class="text-left py-3 pr-4 font-semibold">Recommended Format</th><th class="text-left py-3 pr-4 font-semibold">Settings</th></tr></thead><tbody>
+              <tr class="border-b"><td class="py-3 pr-4">Add to music library (phone/computer)</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">MP3</td><td class="py-3 pr-4">320 kbps, Stereo, 44.1 kHz</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4">DJ software (Rekordbox, Serato, Traktor)</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">MP3 or WAV</td><td class="py-3 pr-4">320 kbps MP3 or 44.1/48 kHz WAV</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4">Music production (sampling, remixing)</td><td class="py-3 pr-4 font-bold text-amber-600">WAV</td><td class="py-3 pr-4">48 kHz, 16-bit or 24-bit</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4">Audiophile archiving</td><td class="py-3 pr-4 font-bold text-emerald-600">FLAC</td><td class="py-3 pr-4">Maximum compression level</td></tr>
+              <tr><td class="py-3 pr-4">Upload to streaming (SoundCloud, YouTube Music)</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">MP3 or WAV</td><td class="py-3 pr-4">WAV for best upload quality; platforms re-encode anyway</td></tr>
+            </tbody></table>
+          </div>
+
+          
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Music Genre-Specific Extraction Settings</h2>
+          <p>Different genres of music benefit from different extraction settings. Here are our recommendations based on genre characteristics:</p>
+          <div class="space-y-3 mt-3">
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-sm">Classical & Jazz</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">These genres have the widest dynamic range (very quiet to very loud passages). Use <span class="font-bold text-[var(--color-accent)]">320 kbps MP3 or FLAC</span>. Lower bitrates introduce audible artifacts during quiet passages where the encoder runs out of bits to represent subtle detail. For archival of live recordings, FLAC is strongly recommended.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-sm">Rock, Pop & Electronic</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">These genres have more consistent loudness and less dynamic range. <span class="font-bold text-[var(--color-accent)]">256 kbps MP3</span> is transparent for most listeners. If you are extracting from a YouTube rip, the source audio is already compressed (typically AAC 128-256 kbps), so 256 kbps MP3 preserves what is there without adding artifacts.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-sm">Hip-Hop & Bass Music</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Heavy bass content challenges MP3 encoders at lower bitrates. Sub-bass frequencies (20-60 Hz) require significant bit allocation to avoid "warbling" artifacts. Use <span class="font-bold text-[var(--color-accent)]">320 kbps MP3 or WAV</span>. At 128 kbps, bass-heavy tracks often develop audible distortion.</p></div>
+            <div class="p-3 rounded-xl border"><p class="font-semibold text-sm">Live Recordings & Bootlegs</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Audience recordings often have background noise that MP3 encoders waste bits trying to preserve. <span class="font-bold text-[var(--color-accent)]">256-320 kbps MP3</span> is sufficient since the source quality is already limited. Extracting to FLAC from an audience recording provides no benefit over high-bitrate MP3.</p></div>
+          </div>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Post-Extraction: Cleaning Up and Tagging Your Music</h2>
+          <p>Once you have extracted the audio, consider these post-processing steps for a polished music library:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-2">
+            <li><span class="font-semibold">Trim silence:</span> Concert videos often have minutes of crowd noise before and after the music. Use the trim feature during extraction to capture only the music section.</li>
+            <li><span class="font-semibold">Normalize volume:</span> If your extracted audio is too quiet compared to your other music files, use a tool like MP3Gain (free) or Audacity to normalize the volume without re-encoding.</li>
+            <li><span class="font-semibold">Add metadata tags:</span> Use a tag editor like Mp3tag (Windows), Kid3 (cross-platform), or MusicBrainz Picard to add artist, title, album, year, and genre tags. Properly tagged files are recognized by music players, DJ software, and streaming services.</li>
+            <li><span class="font-semibold">Organize by source:</span> Consider keeping extracted music in a separate folder labeled by source (e.g., "Concert 2026-08-11") so you know where each file came from and can reference the original video if needed.</li>
+          </ul>
+
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Extracting Music from Streaming and Social Media Videos</h2>
+          <p>Each platform applies different audio compression. Understanding the source quality helps you choose the right extraction settings:</p>
+          <div class="overflow-x-auto mt-3">
+            <table class="w-full text-sm"><thead><tr class="border-b"><th class="text-left py-3 pr-4 font-semibold">Source</th><th class="text-left py-3 pr-4 font-semibold">Typical Audio Codec</th><th class="text-left py-3 pr-4 font-semibold">Bitrate</th><th class="text-left py-3 pr-4 font-semibold">Max Useful MP3 Setting</th></tr></thead><tbody>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">YouTube (1080p+)</td><td class="py-3 pr-4">AAC / Opus</td><td class="py-3 pr-4">128-160 kbps</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">192 kbps</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">YouTube (4K)</td><td class="py-3 pr-4">AAC</td><td class="py-3 pr-4">256 kbps</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">256 kbps</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">Instagram / TikTok</td><td class="py-3 pr-4">AAC</td><td class="py-3 pr-4">64-96 kbps</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">128 kbps</td></tr>
+              <tr class="border-b"><td class="py-3 pr-4 font-bold">Vimeo</td><td class="py-3 pr-4">AAC</td><td class="py-3 pr-4">256-320 kbps</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">256-320 kbps</td></tr>
+              <tr><td class="py-3 pr-4 font-bold">Your own camera / phone</td><td class="py-3 pr-4">AAC / PCM</td><td class="py-3 pr-4">128-256 kbps (AAC) or lossless (PCM)</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">320 kbps or FLAC</td></tr>
+            </tbody></table>
+          </div>
+          <p class="mt-2"><span class="font-semibold">Key insight:</span> You cannot recover quality that was already lost during the platform's initial compression. If you extract music from an Instagram video (64-96 kbps AAC source), converting to 320 kbps MP3 will not improve the audio — it will simply preserve the existing quality without adding further loss. Reserve 320 kbps and lossless formats for your own high-quality source recordings.</p>
+
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Understanding Audio Quality: The Source Chain</h2>
+          <p>Your extracted music can only be as good as the weakest link in the audio chain. Here is the hierarchy from best to worst source quality:</p>
+          <div class="space-y-2 mt-3">
+            <div class="p-3 rounded-xl border border-green-200 bg-green-50"><p class="font-semibold text-sm text-green-800">Tier 1: Uncompressed Source</p><p class="text-xs text-green-700 mt-1">Original camera footage with PCM/WAV audio, professional video exports with uncompressed audio tracks, lossless audio extracted from Blu-ray. Extract to FLAC or WAV to preserve every detail. This is as good as it gets.</p></div>
+            <div class="p-3 rounded-xl border border-amber-200 bg-amber-50"><p class="font-semibold text-sm text-amber-800">Tier 2: High-Bitrate Compressed Source</p><p class="text-xs text-amber-700 mt-1">Your own phone recordings (AAC 256 kbps), Vimeo downloads (AAC 256-320 kbps), 4K YouTube rips (AAC 256 kbps). Extract to MP3 at 256-320 kbps. The source is already compressed; avoid further generation loss.</p></div>
+            <div class="p-3 rounded-xl border border-red-200 bg-red-50"><p class="font-semibold text-sm text-red-800">Tier 3: Low-Bitrate Compressed Source</p><p class="text-xs text-red-700 mt-1">Social media downloads (AAC 64-128 kbps), messaging app videos (heavily compressed), old web videos. Extract to MP3 at 128-192 kbps. Higher bitrates will not recover quality that was already discarded by the platform.</p></div>
+          </div>
+
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Quick Tips for Best Results</h2>
+          <div class="space-y-2 mt-3">
+            <div class="flex gap-3"><span class="flex-shrink-0 text-[var(--color-accent)] text-sm font-bold">&rarr;</span><p class="text-xs"><span class="font-semibold">Always extract from the highest quality source available.</span> Your original camera footage produces better audio than a compressed social media download. When you have a choice, go to the source.</p></div>
+            <div class="flex gap-3"><span class="flex-shrink-0 text-[var(--color-accent)] text-sm font-bold">&rarr;</span><p class="text-xs"><span class="font-semibold">Listen before you share.</span> Use the built-in audio preview to check the first few seconds of your extraction before downloading. Catch trim errors and quality issues early.</p></div>
+            <div class="flex gap-3"><span class="flex-shrink-0 text-[var(--color-accent)] text-sm font-bold">&rarr;</span><p class="text-xs"><span class="font-semibold">Label your files.</span> Extracted audio files get generic names. Rename them immediately after download with artist, title, and source information so you can find them later.</p></div>
+          </div>
+
+<h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">References & Further Reading</h2>
+          <ul class="list-disc pl-5 space-y-1" style="font-size:12px">
+            <li><a href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener" class="text-[var(--color-accent)] hover:underline">FFmpeg Documentation</a> &mdash; the multimedia framework powering AudioExtractor's audio engine</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/WebAssembly" target="_blank" rel="noopener" class="text-[var(--color-accent)] hover:underline">MDN WebAssembly Guide</a> &mdash; how WebAssembly enables native-speed processing in the browser</li>
+            <li><a href="https://en.wikipedia.org/wiki/MP3" target="_blank" rel="noopener" class="text-[var(--color-accent)] hover:underline">MP3 on Wikipedia</a> &mdash; history, technical specifications, and psychoacoustic compression explained</li>
+          </ul>
+
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] mt-10">Music Extraction FAQ</h2>
+          <div class="space-y-4">
+            <div><p class="font-semibold text-[var(--color-text-primary)] text-sm">What bitrate should I use for classical music?</p><p class="text-xs mt-1">Classical music, jazz, and other genres with wide dynamic range benefit most from higher bitrates. Use 320 kbps MP3 or extract to FLAC for lossless preservation. Classical recordings often contain very quiet passages (pianissimo) alongside loud orchestral sections, and lower bitrates can introduce audible artifacts during quiet segments. At 320 kbps, MP3 preserves the full dynamic range perceptibly.</p></div>
+            <div><p class="font-semibold text-[var(--color-text-primary)] text-sm">Does extracting music from a compressed video hurt audio quality?</p><p class="text-xs mt-1">It depends on the source. If the video was uploaded to YouTube or a social platform, the audio has already been compressed (typically AAC at 128-256 kbps). Extracting and re-encoding to MP3 at 320 kbps will not recover quality that was already lost, but it will prevent further degradation. For the best source quality, use the original video file from your camera or an uncompressed export from your video editor.</p></div>
+            <div><p class="font-semibold text-[var(--color-text-primary)] text-sm">Can I extract individual songs from a concert video?</p><p class="text-xs mt-1">Yes. Use the trim feature in our audio extractor to set start and end times for each song. Process the full video once, noting the timestamps for each song, then run separate extraction jobs with each timestamp range. For a 2-hour concert, expect to do 15-25 individual extractions. Each extraction processes only the specified range, so they complete quickly.</p></div>
+          </div>
+
+<div class="mt-8 p-5 rounded-2xl bg-[var(--color-accent-light)]/20 border border-[var(--color-accent)]/20">
+            <p class="font-bold text-sm">Extract music from your videos now</p>
+            <p class="text-xs text-[var(--color-text-secondary)] mt-1">Free, private, no upload. Get studio-quality audio from any video.</p>
+            <a href="/" class="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-xl font-semibold text-xs transition-all">Extract Audio Now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

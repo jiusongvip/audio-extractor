@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AudioExtractorTool from "../components/AudioExtractorTool";
+---
+
+<BaseLayout
+  title="Video to MP3 Converter - Free & Private | AudioExtractor"
+  description="Convert video to MP3 instantly with full bitrate control. Extract high-quality MP3 from MP4, MOV, AVI, MKV and more. Free, private, no upload. No signup."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <script type="application/ld+json" set:html='{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://audio-extractor.com/"}, {"@type": "ListItem", "position": 2, "name": "Video to MP3 Converter", "item": "https://audio-extractor.com/to-mp3"}]}' />
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "FAQPage"],
+  "name": "Video to MP3 Converter",
+  "url": "https://audio-extractor.com/to-mp3",
+  "description": "Convert any video to high-quality MP3 audio instantly. Free, private, no upload needed.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "mainEntity": [
+    {"@type": "Question","name": "Which bitrate should I choose for music?","acceptedAnswer": {"@type": "Answer","text": "For music, choose 320 kbps for maximum quality or 256 kbps for an excellent balance. At 320 kbps, MP3 preserves full musical detail including subtle stereo imaging and dynamic range. Most listeners cannot distinguish it from the original in blind listening tests."}},
+    {"@type": "Question","name": "Does converting to MP3 reduce audio quality?","acceptedAnswer": {"@type": "Answer","text": "Yes, MP3 is a lossy format. Some audio data is permanently discarded during compression. However, at bitrates of 256 kbps and above, the discarded data consists almost entirely of sounds inaudible to human ears. For practical purposes, high-bitrate MP3 is indistinguishable from the original."}},
+    {"@type": "Question","name": "Can I convert my iPhone videos to MP3?","acceptedAnswer": {"@type": "Answer","text": "Yes. iPhone videos use the MOV or MP4 container format, both fully supported. Simply upload your iPhone video, select MP3 output, choose your preferred quality, and extract. Works identically on iOS Safari and desktop browsers without any app installation."}},
+    {"@type": "Question","name": "What sample rate should I use for MP3 extraction?","acceptedAnswer": {"@type": "Answer","text": "Use 44.1 kHz for music destined for CD, music players, or universal playback. Use 48 kHz if the source video was recorded at 48 kHz (most smartphones and cameras). Keeping the original sample rate avoids resampling quality loss. 44.1 kHz is the safest choice for maximum compatibility."}},
+    {"@type": "Question","name": "Why does my extracted MP3 sound worse than the video audio?","acceptedAnswer": {"@type": "Answer","text": "This usually happens when the bitrate is set too low relative to the source quality. If your video has AAC audio at 256 kbps and you extract to MP3 at 128 kbps, you are re-compressing already-compressed audio at a lower quality level. Always match or exceed the source bitrate. Use 320 kbps for music, 256 kbps for general use."}},
+    {"@type": "Question","name": "Can I convert videos to MP3 on my phone?","acceptedAnswer": {"@type": "Answer","text": "Yes. The browser-based tool works identically on mobile and desktop. Open Chrome or Safari, tap the upload area, select your video from Photos or Gallery, choose MP3 output, and tap Extract. The file downloads directly to your device. No app installation or signup required."}},
+    {"@type": "Question","name": "Is MP3 quality good enough for professional use?","acceptedAnswer": {"@type": "Answer","text": "For distribution and playback, absolutely. 320 kbps MP3 is standard for DJ pools, radio broadcasting, and commercial music libraries worldwide. For professional editing and multi-generational production work, extract to WAV instead, since repeated MP3 encode-decode cycles compound compression artifacts over time."}},
+    {"@type": "Question","name": "How fast is MP3 conversion compared to online upload-based tools?","acceptedAnswer": {"@type": "Answer","text": "Significantly faster. AudioExtractor processes a 500 MB video in about 2-3 seconds on a modern laptop with zero upload time. Server-based converters require uploading the file first (30-90 seconds on typical connections), waiting for server processing, and downloading the result, totaling 45-120 seconds for the same file."}}
+  ]
+}' />
+    <a href="/" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors mb-8">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L5 7l4 4"/></svg>
+      Back to Extractor
+    </a>
+
+    <div class="grid lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-3">
+        <h1 class="text-4xl md:text-5xl tracking-tighter leading-[1.05] font-bold">Video to MP3 Converter</h1>
+        <p class="mt-4 text-lg text-[var(--color-text-secondary)] leading-relaxed max-w-[52ch]">Convert any video to high-quality MP3 audio instantly. Free, private, no upload needed. Extract MP3 from MP4, MOV, AVI, MKV, WebM, and more.</p>
+
+        <!-- MP3 Quality Guide -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">Choose the Right MP3 Quality</h2>
+          <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">MP3 bitrate directly controls the balance between audio quality and file size. Higher bitrates preserve more detail but create larger files.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[var(--color-accent)] text-white flex items-center justify-center text-xs font-bold">320</span>
+                <span class="font-bold text-sm">320 kbps - Maximum Quality</span>
+              </div>
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">Best for music, soundtracks, and high-fidelity audio. Indistinguishable from the original for human ears. About 2.4 MB per minute.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[var(--color-accent)] text-white flex items-center justify-center text-xs font-bold">256</span>
+                <span class="font-bold text-sm">256 kbps - Excellent Quality</span>
+              </div>
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">Recommended for most uses. Great balance of quality and file size. About 1.9 MB per minute. Works perfectly on all devices.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[var(--color-text-tertiary)] text-white flex items-center justify-center text-xs font-bold">192</span>
+                <span class="font-bold text-sm">192 kbps - Good Quality</span>
+              </div>
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">Decent quality for casual listening. About 1.4 MB per minute. Suitable when storage space is a concern.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[var(--color-text-tertiary)] text-white flex items-center justify-center text-xs font-bold">128</span>
+                <span class="font-bold text-sm">128 kbps - Economy Mode</span>
+              </div>
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">Smallest file size. About 0.96 MB per minute. Perfect for podcasts, voice recordings, and audiobooks where ultimate fidelity is not needed.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why MP3 -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">Why Choose MP3?</h2>
+          <div class="mt-4 space-y-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            <p>MP3 (MPEG-1 Audio Layer 3) is the most widely supported audio format in the world. Invented in 1993, it revolutionized digital music by compressing CD-quality audio to roughly 10% of its original size while preserving near-perfect fidelity for human listeners.</p>
+            <p>When you convert a video to MP3, the audio track is extracted and encoded using psychoacoustic compression. This process removes sounds that human ears cannot detect, such as frequencies masked by louder sounds at nearby frequencies. The result is a file that sounds identical to the original but is dramatically smaller.</p>
+            <p>MP3 works on every device ever made: smartphones, tablets, laptops, car stereos, smart TVs, gaming consoles, DJ equipment, and portable music players. No other format comes close to this level of universal compatibility.</p>
+          </div>
+        </div>
+
+
+        <!-- Sample Rate Guide -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">Understanding Audio Settings: Bitrate, Sample Rate & Channels</h2>
+          <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">Beyond bitrate, two other settings affect your MP3 output: sample rate and channel mode. Understanding all three ensures you get exactly the quality you need.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <p class="font-bold text-sm">Sample Rate: 44.1 kHz vs 48 kHz</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">44.1 kHz</span> is the CD standard. It captures frequencies up to 22.05 kHz, covering the entire range of human hearing. Use this for music playlists, general playback, and maximum device compatibility.</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">48 kHz</span> is the video production standard. Most cameras, phones, and screen recorders capture audio at this rate. If your source video is 48 kHz, keeping this rate avoids a resampling step that introduces a tiny quality penalty.</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">Recommendation:</span> Match the source. If you do not know the source rate, 44.1 kHz is the safest choice for MP3 output.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+              <p class="font-bold text-sm">Stereo vs Mono: When It Matters</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">Stereo (Joint Stereo)</span> preserves left and right channel separation. Essential for music, movies, and any content where spatial audio positioning matters. This is the default and recommended setting for most use cases.</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">Mono</span> combines both channels into one. Cuts file size in half. Perfect for podcasts, voice recordings, lectures, and audiobooks where stereo separation adds no value. Also useful for very old recordings where one channel may be corrupted.</p>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed"><span class="font-semibold">Recommendation:</span> Stereo for music and video, Mono for voice-only content. When in doubt, use Stereo — you can always convert to Mono later, but not the reverse.</p>
+            </div>
+          </div>
+        </div>
+        <!-- MP3 vs Alternatives -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">MP3 vs Other Formats</h2>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr class="border-b border-[var(--color-border)]"><th class="text-left py-3 pr-4 font-semibold">Format</th><th class="text-left py-3 pr-4 font-semibold">Quality at 256 kbps</th><th class="text-left py-3 pr-4 font-semibold">File Size</th><th class="text-left py-3 pr-4 font-semibold">Compatibility</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-[var(--color-border)]"><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">MP3</td><td class="py-3 pr-4">Excellent</td><td class="py-3 pr-4">~1.9 MB/min</td><td class="py-3 pr-4">Every device</td></tr>
+                <tr class="border-b border-[var(--color-border)]"><td class="py-3 pr-4">AAC</td><td class="py-3 pr-4">Slightly better</td><td class="py-3 pr-4">~1.9 MB/min</td><td class="py-3 pr-4">Most modern devices</td></tr>
+                <tr class="border-b border-[var(--color-border)]"><td class="py-3 pr-4">WAV</td><td class="py-3 pr-4">Lossless (perfect)</td><td class="py-3 pr-4">~10 MB/min</td><td class="py-3 pr-4">Most devices, large files</td></tr>
+                <tr><td class="py-3 pr-4">OGG</td><td class="py-3 pr-4">Excellent</td><td class="py-3 pr-4">~1.5 MB/min</td><td class="py-3 pr-4">Limited (gaming, web)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <!-- Common MP3 Conversion Mistakes -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">Common MP3 Conversion Mistakes to Avoid</h2>
+          <div class="mt-4 space-y-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            <div class="flex gap-3 p-3 rounded-xl border border-[var(--color-border)]">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">1</span>
+              <div><p class="font-semibold text-[var(--color-text-primary)]">Re-converting an already-compressed MP3</p><p class="mt-1">Every time you re-encode an MP3, you add a layer of compression artifacts. If you already have an MP3 and need to change the bitrate, the original video is gone, and the quality has already been lost. Always extract from the original video file, never from a previously converted MP3.</p></div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl border border-[var(--color-border)]">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">2</span>
+              <div><p class="font-semibold text-[var(--color-text-primary)]">Using too low a bitrate for the source quality</p><p class="mt-1">If your source video has high-quality AAC audio at 256+ kbps, extracting to MP3 at 128 kbps throws away more than half the audio data. Match or exceed the source bitrate: if the source is high-quality, use 256-320 kbps. Reserve 128 kbps only for voice recordings and low-bitrate sources.</p></div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl border border-[var(--color-border)]">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">3</span>
+              <div><p class="font-semibold text-[var(--color-text-primary)]">Selecting mono output for music</p><p class="mt-1">Most video files contain stereo audio. Accidentally selecting mono output collapses both channels into one, losing the stereo image, spatial panning, and depth. Double-check your channel setting: Stereo for music and video content, Mono only for voice recordings, lectures, and podcasts.</p></div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl border border-[var(--color-border)]">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">4</span>
+              <div><p class="font-semibold text-[var(--color-text-primary)]">Changing the sample rate unnecessarily</p><p class="mt-1">Converting from 48 kHz (video standard) to 44.1 kHz (CD standard) requires resampling, which introduces a tiny quality penalty through interpolation. While this penalty is negligible for most users, audiophiles and professionals should keep the original sample rate to preserve bit-perfect accuracy through the entire pipeline.</p></div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl border border-[var(--color-border)]">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">5</span>
+              <div><p class="font-semibold text-[var(--color-text-primary)]">Not checking for multiple audio tracks</p><p class="mt-1">Some video files contain multiple audio tracks: different languages, director commentary, or isolated music stems. The default extraction uses the first audio track. If your video has multiple tracks, verify which one you want before extracting. For videos with multi-language audio, you may need a more advanced tool to select a specific stream.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MP3 Bitrate Selection Matrix -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">Which MP3 Bitrate Should You Choose? — A Complete Guide</h2>
+          <p class="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">Not all audio content needs 320 kbps. The right bitrate depends on what you are extracting and how you will use it. Use this matrix to choose the optimal setting for your specific use case.</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr class="border-b-2 border-[var(--color-border)]"><th class="text-left py-3 pr-4 font-bold text-xs">Use Case</th><th class="text-left py-3 pr-4 font-bold text-xs">Content Type</th><th class="text-left py-3 pr-4 font-bold text-xs">Bitrate</th><th class="text-left py-3 pr-4 font-bold text-xs">Channels</th><th class="text-left py-3 pr-4 font-bold text-xs">Sample Rate</th><th class="text-left py-3 pr-4 font-bold text-xs">Why</th></tr></thead>
+              <tbody>
+                <tr class="border-b bg-[var(--color-accent-light)]/10"><td class="py-3 pr-4 font-bold">Music Library</td><td class="py-3 pr-4">Music, concerts, soundtracks</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">320 kbps</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Maximum quality for critical listening on any audio system. Archival-grade for personal collections.</td></tr>
+                <tr class="border-b"><td class="py-3 pr-4 font-bold">DJ / Performance</td><td class="py-3 pr-4">Club tracks, live sets</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">320 kbps</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Loud sound systems expose low-bitrate artifacts. Industry standard for DJ pools and club playback.</td></tr>
+                <tr class="border-b bg-[var(--color-accent-light)]/10"><td class="py-3 pr-4 font-bold">Daily Listening</td><td class="py-3 pr-4">Mixed content, casual use</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">256 kbps</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Indistinguishable from 320 kbps for most listeners. Best quality-to-size ratio for everyday playback.</td></tr>
+                <tr class="border-b"><td class="py-3 pr-4 font-bold">Video Editing</td><td class="py-3 pr-4">Dialogue, SFX, reference audio</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">256 kbps</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">48 kHz</td><td class="py-3 pr-4 text-xs">Matches the 48 kHz video production standard. Good quality reference audio for editing timelines.</td></tr>
+                <tr class="border-b bg-[var(--color-accent-light)]/10"><td class="py-3 pr-4 font-bold">Podcast / Audiobook</td><td class="py-3 pr-4">Spoken word, narration</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">128 kbps</td><td class="py-3 pr-4">Mono</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Voice has a narrow frequency range. 128 kbps mono is transparent for speech while keeping files tiny.</td></tr>
+                <tr class="border-b"><td class="py-3 pr-4 font-bold">Lecture / Meeting</td><td class="py-3 pr-4">Education, business recordings</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">128 kbps</td><td class="py-3 pr-4">Mono</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Smallest practical file size for voice. Easy to email, upload, or archive in bulk.</td></tr>
+                <tr class="border-b bg-[var(--color-accent-light)]/10"><td class="py-3 pr-4 font-bold">Ringtone</td><td class="py-3 pr-4">Short music clips</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">192 kbps</td><td class="py-3 pr-4">Mono</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Phone speakers cannot reproduce stereo. Good quality in a compact file for the ringtones folder.</td></tr>
+                <tr><td class="py-3 pr-4 font-bold">Messaging / Share</td><td class="py-3 pr-4">Quick sharing via chat apps</td><td class="py-3 pr-4 font-bold text-[var(--color-accent)]">128 kbps</td><td class="py-3 pr-4">Stereo</td><td class="py-3 pr-4">44.1 kHz</td><td class="py-3 pr-4 text-xs">Small enough to send via WhatsApp, Telegram, or email. Quality adequate for preview listening.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm text-[var(--color-text-secondary)] leading-relaxed"><span class="font-semibold text-[var(--color-text-primary)]">Pro tip:</span> You can always convert a higher-bitrate MP3 to a lower bitrate later, but you cannot recover quality after down-converting. When in doubt, choose the higher bitrate now and optimize for file size later if needed.</p>
+        </div>
+
+        <!-- FAQ -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold">MP3 Conversion FAQ</h2>
+          <div class="mt-4 space-y-1">
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors" open>
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Which bitrate should I choose for music?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">For music, choose 320 kbps for maximum quality or 256 kbps for an excellent balance. At 320 kbps, MP3 preserves full musical detail including subtle stereo imaging, reverb tails, and dynamic range. Most listeners cannot distinguish 320 kbps MP3 from the original uncompressed audio in blind listening tests. DJs and audiophiles should use 320 kbps; casual listeners will find 256 kbps perfectly transparent.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Does converting to MP3 reduce audio quality?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes, MP3 is a lossy format, meaning some audio data is permanently discarded during compression. However, at bitrates of 256 kbps and above, the discarded data consists almost entirely of sounds that are inaudible to human ears under normal listening conditions. The psychoacoustic model removes frequencies masked by louder nearby sounds and sounds outside human hearing range. For practical purposes, high-bitrate MP3 is indistinguishable from the original for the vast majority of listeners on the vast majority of equipment.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Can I convert my iPhone videos to MP3?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes. iPhone videos use the MOV or MP4 container format, both fully supported. Simply open Safari, navigate to our tool, tap the upload area, select your video from the Photos library, choose MP3 output with your preferred quality, and extract. The audio file downloads to your Files app. The process works identically on iOS Safari and desktop browsers. No app installation or signup required. For step-by-step instructions, see our <a href="/blog/extract-audio-iphone" class="text-[var(--color-accent)] hover:underline">iPhone extraction guide</a>.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">What sample rate should I use — 44.1 kHz or 48 kHz?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Use 44.1 kHz for music destined for CD burning, music players, or universal playback — it is the most compatible option and the CD standard. Use 48 kHz if your source video was recorded at 48 kHz (which is the case for most smartphone videos, screen recordings, and cameras). Keeping the original sample rate avoids a resampling step that introduces a tiny quality penalty. If you do not know your source rate, 44.1 kHz is the safest default for MP3 output.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Why does my extracted MP3 sound worse than the original video?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">This usually happens when the bitrate is set too low relative to the source quality. If your source video has AAC audio at 256 kbps and you extract to MP3 at 128 kbps, you are re-compressing already-compressed audio at a lower quality level — the audio equivalent of photocopying a photocopy. The fix: always match or exceed the source bitrate. Use 320 kbps for music, 256 kbps for general content, and 128 kbps only for voice recordings where fidelity is not critical. For lossless quality, extract to WAV or FLAC instead of MP3.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Can I convert videos to MP3 on my Android phone?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes. The browser-based tool works identically on Android as on desktop. Open Chrome, navigate to our converter, tap the upload area, select your video from Gallery or Files, choose MP3 output, and tap Extract. The file downloads to your Downloads folder. No app installation required. For a complete walkthrough with platform-specific tips, see our <a href="/blog/extract-audio-android" class="text-[var(--color-accent)] hover:underline">Android extraction guide</a>.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">Is MP3 quality good enough for professional audio work?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">For distribution and playback, absolutely. 320 kbps MP3 is the standard format for DJ pools like Beatport and Traxsource, radio broadcasting, and commercial music libraries worldwide. For professional editing, mixing, and mastering however, extract to WAV instead. The reason: every time you open, edit, and re-export an MP3, you add a generation of compression artifacts. With WAV, you can edit as many times as needed without any quality degradation, then export the final master to MP3 once you are finished.</div>
+            </details>
+            <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+              <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">How fast is AudioExtractor compared to upload-based converters?<svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></summary>
+              <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Significantly faster because there is zero upload time. A 500 MB video processes in approximately 2-3 seconds on a modern laptop. Server-based converters require uploading the file first (30-90 seconds on a typical broadband connection), waiting for server processing (5-15 seconds), and downloading the result (~10 seconds) — totaling 45-120 seconds. For large files like 4K video (10 GB), the difference is even more dramatic: local processing completes in roughly the same time, while server tools need 30+ minutes just for the upload. There is also <a href="/blog/extract-audio-no-upload" class="text-[var(--color-accent)] hover:underline">no privacy risk</a> since your files never leave your device.</div>
+            </details>
+          </div>
+          <a href="/formats" class="inline-flex items-center gap-1 mt-6 text-sm font-semibold text-[var(--color-accent)] hover:underline">View full format guide <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></a>
+        </div>
+
+        <!-- Related pages -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/batch" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">Batch Converter</a>
+          <a href="/formats" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">Format Guide</a>
+          <a href="/blog/mp4-to-mp3" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">MP4 to MP3 Guide</a>
+          <a href="/blog/extract-music-from-video" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">Music Extraction</a>
+          <a href="/blog/extract-audio-iphone" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">iPhone Guide</a>
+          <a href="/blog/extract-audio-android" class="px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm font-medium hover:border-[var(--color-accent)] transition-colors">Android Guide</a>
+        </div>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="sticky top-8">
+          <AudioExtractorTool client:load initialFormat="mp3" />
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

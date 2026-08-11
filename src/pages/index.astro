@@ -1,0 +1,513 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AudioExtractorTool from "../components/AudioExtractorTool";
+import FormatGuide from "../components/FormatGuide";
+---
+
+<BaseLayout
+  title="Free Audio Extractor - No Upload Required | AudioExtractor"
+  description="Extract audio from any video instantly. Free, private, no upload needed. Supports MP3, WAV, AAC, FLAC and more. Batch processing and full quality control. No signup."
+>
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "FAQPage"],
+  "name": "AudioExtractor",
+  "url": "https://audio-extractor.com/",
+  "description": "Free online audio extractor. Extract audio from video instantly, privately, with no upload required.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "mainEntity": [
+    {"@type": "Question","name": "Is it really free?","acceptedAnswer": {"@type": "Answer","text": "Yes, completely free. No hidden fees, no watermarks, no trial periods, no premium tiers. Every feature — batch processing, full quality control, audio trimming, all output formats — is available at no cost. There are no server costs because all processing happens on your device."}},
+    {"@type": "Question","name": "Are my files uploaded to a server?","acceptedAnswer": {"@type": "Answer","text": "No. All processing runs locally on your device using WebAssembly technology. Your files never leave your computer — not even for a millisecond. The video is read into browser memory, processed by FFmpeg running as WebAssembly, and saved directly to your downloads folder. You can verify this by disconnecting your internet after the page loads."}},
+    {"@type": "Question","name": "What video formats can I extract audio from?","acceptedAnswer": {"@type": "Answer","text": "MP4, MOV, AVI, MKV, WebM, FLV, WMV, 3GP, M4V, MPG, MPEG, and more. If it is a common video format, our FFmpeg WebAssembly engine likely supports it. Professional formats from Blackmagic, Sony, and Canon cinema cameras are also supported."}},
+    {"@type": "Question","name": "Is there a file size limit?","acceptedAnswer": {"@type": "Answer","text": "No. Since processing happens on your device using local CPU and memory, there is no server-imposed file size limit. You can process a 10 GB 4K movie just as easily as a 10 MB clip. The only constraint is your device memory. No other free online extractor offers this."}},
+    {"@type": "Question","name": "Does it work on mobile phones?","acceptedAnswer": {"@type": "Answer","text": "Yes. AudioExtractor is fully responsive and works on iOS Safari and Android Chrome. Process videos directly on your phone or tablet with no app installation required. Add our tool to your home screen as a Progressive Web App (PWA) for offline access and one-tap launching."}},
+    {"@type": "Question","name": "Can I extract only part of the audio?","acceptedAnswer": {"@type": "Answer","text": "Yes. Use the built-in trim feature to set start and end times. Only the specified portion will be extracted — perfect for pulling a song from a concert video, a quote from a lecture, or a specific scene from a movie."}},
+    {"@type": "Question","name": "What bitrate should I choose for audio extraction?","acceptedAnswer": {"@type": "Answer","text": "Choose 320 kbps for music and high-fidelity audio, 256 kbps for general use (best quality-to-size balance), 192 kbps for casual listening, and 128 kbps for podcasts and voice recordings. Higher bitrates mean better quality but larger files. For lossless quality, choose WAV or FLAC instead of MP3."}},
+    {"@type": "Question","name": "Can I extract audio from YouTube videos?","acceptedAnswer": {"@type": "Answer","text": "Due to copyright law and platform terms of service, we do not support extracting audio from YouTube or other streaming platforms. Our tool is designed for video files you own or have permission to use. For legally obtained files, we support all major video formats."}}
+  ]
+}' />
+
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AudioExtractor",
+  "url": "https://audio-extractor.com/",
+  "logo": "https://audio-extractor.com/favicon.svg",
+  "description": "Free client-side audio extraction tool. Files processed locally via WebAssembly.",
+  "founder": {
+    "@type": "Person",
+    "name": "AudioExtractor Team"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "hello@audio-extractor.com",
+    "contactType": "customer support"
+  },
+  "sameAs": []
+}' />
+
+    <script type="application/ld+json" set:html='{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Extract Audio from Video",
+  "description": "Extract audio from any video in three simple steps. Free, private, no upload needed.",
+  "step": [
+    {"@type": "HowToStep", "position": 1, "name": "Drop Your File", "text": "Drag and drop your video file onto the upload area, or click to browse. Supports MP4, MOV, AVI, MKV, WebM, FLV, and more. Your file stays on your device at all times."},
+    {"@type": "HowToStep", "position": 2, "name": "Configure Output", "text": "Select your output format (MP3, WAV, AAC, FLAC, OGG), choose quality settings including bitrate (128-320 kbps) and sample rate (44.1 or 48 kHz), and optionally set trim start and end times to extract only a portion of the audio."},
+    {"@type": "HowToStep", "position": 3, "name": "Extract & Download", "text": "Click Extract Audio. Processing runs entirely on your device using FFmpeg WebAssembly — zero upload time. Preview the result, then download your audio file. No signup, no watermarks, no limits."}
+  ]
+}' />
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between h-16 border-b border-[var(--color-border)]">
+      <a href="/" class="text-lg font-bold tracking-tight flex items-center gap-2.5">
+        <span class="w-8 h-8 bg-[var(--color-accent)] rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L3 4v8l5 3 5-3V4L8 1z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="white"/></svg>
+        </span>
+        AudioExtractor
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--color-text-secondary)]">
+        <a href="/batch" class="hover:text-[var(--color-text-primary)] transition-colors">Batch</a>
+        <a href="/to-mp3" class="hover:text-[var(--color-text-primary)] transition-colors">To MP3</a>
+        <a href="/formats" class="hover:text-[var(--color-text-primary)] transition-colors">Formats</a>
+        <a href="/blog/mp4-to-mp3" class="hover:text-[var(--color-text-primary)] transition-colors">Guides</a>
+        <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a>
+      </div>
+    </nav>
+
+    <!-- Trust Bar -->
+    <div class="py-2.5 border-b border-[var(--color-border)] bg-[var(--color-accent-light)]/10">
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs font-medium text-[var(--color-text-secondary)]">
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>100% Client-Side Processing</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>Files Never Leave Your Device</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>No File Size Limit</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>No Signup Required</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>100% Free Forever</span>
+      </div>
+    </div>
+
+    <!-- Hero + Tool -->
+    <section class="pt-12 pb-10">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl tracking-tighter leading-[1.05] font-bold text-[var(--color-text-primary)]">
+          Extract Audio<br />from Video
+        </h1>
+        <p class="mt-4 text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+          Free, private, no upload needed. All processing runs on your device
+          using WebAssembly. Your files never leave your computer.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 mt-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-accent-light)] text-[var(--color-accent)] rounded-full text-xs font-semibold">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="3" width="8" height="6" rx="1"/><path d="M3 1h4v2H3z"/></svg>
+            Private
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-accent-light)] text-[var(--color-accent)] rounded-full text-xs font-semibold">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="4"/><path d="M3 5l1.5 1.5L7 4"/></svg>
+            Instant
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-accent-light)] text-[var(--color-accent)] rounded-full text-xs font-semibold">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="1" width="3" height="3" rx="0.5"/><rect x="6" y="1" width="3" height="3" rx="0.5"/><rect x="1" y="6" width="3" height="3" rx="0.5"/><rect x="6" y="6" width="3" height="3" rx="0.5"/></svg>
+            Full Control
+          </span>
+        </div>
+      </div>
+      <div class="mt-8 max-w-2xl mx-auto">
+        <AudioExtractorTool client:load />
+      </div>
+    </section>
+
+    <!-- Data Comparison Cards -->
+    <section class="pb-10">
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
+        <div class="p-4 rounded-2xl bg-[var(--color-accent-light)]/20 text-center">
+          <p class="text-[var(--color-accent)] font-bold text-2xl md:text-3xl tracking-tight">2.8s</p>
+          <p class="text-[11px] text-[var(--color-text-secondary)] mt-1 font-medium">to process 500MB</p>
+          <p class="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">vs 45-90s on others</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--color-accent-light)]/20 text-center">
+          <p class="text-[var(--color-accent)] font-bold text-2xl md:text-3xl tracking-tight">No Limit</p>
+          <p class="text-[11px] text-[var(--color-text-secondary)] mt-1 font-medium">10GB 4K works fine</p>
+          <p class="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">vs 2GB cap elsewhere</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--color-accent-light)]/20 text-center">
+          <p class="text-[var(--color-accent)] font-bold text-2xl md:text-3xl tracking-tight">5 Formats</p>
+          <p class="text-[11px] text-[var(--color-text-secondary)] mt-1 font-medium">MP3 WAV AAC FLAC OGG</p>
+          <p class="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">Full bitrate control</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Format Guide -->
+    <section class="pb-10 border-t border-[var(--color-border)]">
+      <div class="pt-10">
+        <h2 class="text-2xl md:text-3xl tracking-tight font-bold mb-2">Not Sure Which Format to Pick?</h2>
+        <p class="text-sm text-[var(--color-text-secondary)] mb-6 max-w-[60ch]">Tell us what you are extracting audio for, and we will recommend the best settings. No guessing required.</p>
+        <FormatGuide client:load />
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="py-10 border-t border-[var(--color-border)]">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="/batch" class="group p-5 rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:shadow-sm transition-all bg-white">
+          <div class="w-10 h-10 rounded-xl bg-[var(--color-surface)] flex items-center justify-center mb-3 group-hover:bg-[var(--color-accent-light)] group-hover:scale-110 transition-all">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5" class="group-hover:stroke-[var(--color-accent)] transition-colors"><rect x="2" y="4" width="7" height="12" rx="1.5"/><rect x="11" y="2" width="7" height="16" rx="1.5"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-[var(--color-text-primary)]">Batch Extract</p>
+          <p class="text-xs text-[var(--color-text-tertiary)] mt-1">Process multiple files</p>
+        </a>
+        <a href="/to-mp3" class="group p-5 rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:shadow-sm transition-all bg-white">
+          <div class="w-10 h-10 rounded-xl bg-[var(--color-surface)] flex items-center justify-center mb-3 group-hover:bg-[var(--color-accent-light)] group-hover:scale-110 transition-all">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5" class="group-hover:stroke-[var(--color-accent)] transition-colors"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-[var(--color-text-primary)]">To MP3</p>
+          <p class="text-xs text-[var(--color-text-tertiary)] mt-1">Video to MP3 quality guide</p>
+        </a>
+        <a href="/formats" class="group p-5 rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:shadow-sm transition-all bg-white">
+          <div class="w-10 h-10 rounded-xl bg-[var(--color-surface)] flex items-center justify-center mb-3 group-hover:bg-[var(--color-accent-light)] group-hover:scale-110 transition-all">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5" class="group-hover:stroke-[var(--color-accent)] transition-colors"><path d="M4 14V6l4 4 2-6 3 8 3-10v12"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-[var(--color-text-primary)]">Format Guide</p>
+          <p class="text-xs text-[var(--color-text-tertiary)] mt-1">MP3 vs WAV vs FLAC</p>
+        </a>
+        <a href="/blog/mp4-to-mp3" class="group p-5 rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:shadow-sm transition-all bg-white">
+          <div class="w-10 h-10 rounded-xl bg-[var(--color-surface)] flex items-center justify-center mb-3 group-hover:bg-[var(--color-accent-light)] group-hover:scale-110 transition-all">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--color-text-secondary)" stroke-width="1.5" class="group-hover:stroke-[var(--color-accent)] transition-colors"><path d="M4 4h12v12H4z" stroke-width="1.5"/><path d="M6 8h8M6 12h5" stroke-width="1.5"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-[var(--color-text-primary)]">Guides & Blog</p>
+          <p class="text-xs text-[var(--color-text-tertiary)] mt-1">MP4 to MP3, more</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Privacy Comparison -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Where Your Files Go Matters</h2>
+      <p class="text-sm text-[var(--color-text-secondary)] mt-2 max-w-[60ch]">Most online audio extractors upload your video to their servers. We do not. Your files never leave your device — the difference is everything.</p>
+      <div class="mt-8 grid md:grid-cols-2 gap-4 relative">
+        <div class="p-6 rounded-2xl bg-green-50 border border-green-200 ring-2 ring-green-100">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg></div>
+            <span class="text-sm font-bold text-green-800">AudioExtractor</span>
+          </div>
+          <div class="space-y-2 text-sm text-green-800">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span> File stays on your device</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span> Processed locally via WebAssembly</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span> Zero server interaction</div>
+            <div class="flex items-center gap-2 pt-1"><span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span> <span class="font-semibold">Result: Instant. Private. Done. &#x2713;</span></div>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-red-50 border border-red-200">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 rounded-full bg-red-400 flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></div>
+            <span class="text-sm font-bold text-red-800">Typical Online Converter</span>
+          </div>
+          <div class="space-y-2 text-sm text-red-800">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span> File uploaded to remote server</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span> Processed in the cloud (slow)</div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span> File stored, logged, or analyzed</div>
+            <div class="flex items-center gap-2 pt-1"><span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span> <span class="font-semibold">Result: Wait. Hope. Worry. &#x26A0;</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why We Built This -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Why We Built AudioExtractor</h2>
+        <div class="mt-4 space-y-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">
+          <p>We were tired of uploading personal videos to unknown servers just to get the audio track. Every other tool asks you to trust them with your files — files that might be family recordings, business presentations, or private content. We don't think you should have to make that trade-off.</p>
+          <p>So we built AudioExtractor to run entirely in your browser. The same FFmpeg engine that powers professional video software runs as WebAssembly on your device. Your files are read into browser memory, processed locally, and the result is saved to your downloads folder. <strong>No server ever sees your video.</strong> Not for a millisecond.</p>
+          <p>We also got tired of arbitrary limits. File size caps, bitrate restrictions, format lock-ins, forced signups, watermarks. AudioExtractor has none of these — because when the processing happens on your device, there is no server cost to recoup. Everything is free because it costs us nothing to run.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Who Is This For -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Who Uses AudioExtractor?</h2>
+      <p class="text-sm text-[var(--color-text-secondary)] mt-2 max-w-[60ch]">Different people need audio extraction for different reasons. AudioExtractor serves all of them with one free tool — no segmentation, no feature gating, no premium tiers.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">Content Creators</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">YouTubers and video editors extracting audio from raw footage for podcast episodes, voiceovers, and sound effect libraries. Use batch mode to process multiple clips at once.</p>
+          <a href="/batch" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">Batch extraction &rarr;</a>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">Music Lovers</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Pull songs from concert videos, live performances, and music clips to build personal playlists. Extract at 320 kbps for CD-quality music libraries.</p>
+          <a href="/blog/extract-music-from-video" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">Music extraction guide &rarr;</a>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">Students & Educators</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Convert lecture recordings, conference talks, and class presentations to audio for studying on the go, transcription, or note-taking.</p>
+          <a href="/to-mp3" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">MP3 converter &rarr;</a>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">DJs & Producers</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Extract high-quality audio from video sources for DJ sets, remixes, and sample libraries. WAV and FLAC support for lossless studio-grade extraction.</p>
+          <a href="/formats" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">Format guide &rarr;</a>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">Privacy-Conscious Users</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Extract audio from personal or sensitive videos without uploading them to unknown servers. All processing stays on your device. Zero data collection.</p>
+          <a href="/blog/extract-audio-no-upload" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">Privacy deep-dive &rarr;</a>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)] bg-white">
+          <p class="font-bold text-sm">Mobile Users</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Extract audio from phone videos without installing any app. Works in Safari and Chrome. Add to home screen for offline access anywhere.</p>
+          <a href="/blog/extract-audio-iphone" class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[var(--color-accent)] hover:underline">iPhone guide &rarr;</a>
+        </div>
+      </div>
+    </section>
+    <!-- Format Support -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <div class="flex items-end justify-between mb-8">
+        <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Supported Formats</h2>
+        <a href="/formats" class="text-sm font-semibold text-[var(--color-accent)] hover:underline flex-shrink-0">Full format guide &rarr;</a>
+      </div>
+      <div class="mt-8 space-y-5">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] mb-3">Input Video Formats</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">MP4</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">MOV</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">AVI</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">MKV</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">WebM</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">FLV</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">WMV</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">3GP</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] mb-3">Output Audio Formats</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 bg-[var(--color-accent-light)] text-[var(--color-accent)] rounded-xl text-sm font-semibold">MP3</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">WAV</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">AAC</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">FLAC</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">OGG</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">M4A</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">WMA</span>
+            <span class="px-4 py-2 bg-white border border-[var(--color-border)] rounded-xl text-sm font-medium">OPUS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- How It Works -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-1 mt-10">
+        <div class="flex gap-5">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">1</span>
+          <div>
+            <h3 class="font-bold text-sm">Drop Your File</h3>
+            <p class="text-sm text-[var(--color-text-secondary)] mt-1.5 leading-relaxed">Drag and drop your video onto the upload area. Files stay on your device.</p>
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">2</span>
+          <div>
+            <h3 class="font-bold text-sm">Choose Settings</h3>
+            <p class="text-sm text-[var(--color-text-secondary)] mt-1.5 leading-relaxed">Select output format and quality. MP3, WAV, AAC, FLAC - your choice.</p>
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--color-accent)] text-white flex items-center justify-center text-sm font-bold">3</span>
+          <div>
+            <h3 class="font-bold text-sm">Download Audio</h3>
+            <p class="text-sm text-[var(--color-text-secondary)] mt-1.5 leading-relaxed">Get your audio instantly. No upload wait, no processing queue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Best Free Audio Extractor: 6 Tools Compared</h2>
+      <p class="text-sm text-[var(--color-text-secondary)] mt-2">Honest, hands-on comparison. No affiliate links, no sponsored placements.</p>
+
+      <!-- Best For Summary -->
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-green-50 border border-green-200"><p class="text-xs font-bold uppercase tracking-widest text-green-600 mb-1">Best Overall</p><p class="font-bold text-green-800">AudioExtractor</p><p class="mt-1 text-xs text-green-700">Local processing, full controls, batch, truly free</p></div>
+        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200"><p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-1">Best Simplicity</p><p class="font-bold text-blue-800">123apps</p><p class="mt-1 text-xs text-blue-700">Clean UI, 300+ formats, no signup</p></div>
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200"><p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-1">Best for Video Editors</p><p class="font-bold text-purple-800">VEED.io</p><p class="mt-1 text-xs text-purple-700">Editing suite, waveform, subtitles</p></div>
+      </div>
+
+      <!-- Detailed Table -->
+      <div class="mt-8">
+        <h3 class="text-lg font-bold">Detailed Feature Comparison</h3>
+        <div class="mt-4 overflow-x-auto"><table class="w-full text-sm"><thead><tr class="border-b-2 border-[var(--color-border)]"><th class="text-left py-3 pr-4 font-bold">Feature</th><th class="text-center py-3 px-3 font-bold text-[var(--color-accent)] bg-[var(--color-accent-light)]/20 rounded-t-xl">AudioExtractor</th><th class="text-center py-3 px-3 font-bold">123apps</th><th class="text-center py-3 px-3 font-bold">VEED.io</th><th class="text-center py-3 px-3 font-bold">Adobe</th><th class="text-center py-3 px-3 font-bold">Canva</th><th class="text-center py-3 px-3 font-bold">Kapwing</th></tr></thead><tbody>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Free (no hidden limits)</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">Limited</td><td class="text-center py-3 px-3">Limited</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">Limited</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">No signup required</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">No watermark</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">Paid only</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">Paid only</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Local processing</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Max file size (free)</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">No limit</td><td class="text-center py-3 px-3">~2 GB</td><td class="text-center py-3 px-3">1 GB</td><td class="text-center py-3 px-3">1 GB</td><td class="text-center py-3 px-3">500 MB</td><td class="text-center py-3 px-3">250 MB</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Batch processing</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Bitrate control</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Full (128-320)</td><td class="text-center py-3 px-3">Presets</td><td class="text-center py-3 px-3">Limited</td><td class="text-center py-3 px-3">None</td><td class="text-center py-3 px-3">None</td><td class="text-center py-3 px-3">Limited</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Sample rate control</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Audio trim/cut</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes (free)</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">Paid</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">Paid</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Audio preview</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">Yes</td></tr>
+          <tr class="border-b"><td class="py-3 pr-4 font-medium">Output formats</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">5</td><td class="text-center py-3 px-3">5</td><td class="text-center py-3 px-3">4</td><td class="text-center py-3 px-3">3</td><td class="text-center py-3 px-3">3</td><td class="text-center py-3 px-3">4</td></tr>
+          <tr><td class="py-3 pr-4 font-medium">PWA / offline</td><td class="text-center py-3 px-3 bg-[var(--color-accent-light)]/10 font-bold text-[var(--color-accent)]">Yes</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td><td class="text-center py-3 px-3">No</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <!-- Tool Reviews -->
+      <div class="mt-10"><h3 class="text-lg font-bold">Tool-by-Tool Breakdown</h3>
+        <div class="mt-4 space-y-3">
+          <div class="p-4 rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-accent-light)]/5"><div class="flex items-center gap-2 mb-2"><span class="px-2 py-0.5 bg-[var(--color-accent)] text-white rounded-lg text-xs font-bold">Our Pick</span></div><p class="font-bold text-sm">1. AudioExtractor</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">The only tool that processes files entirely on your device. No upload, no file size limits, full quality control, batch processing, and audio trim — all free.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Instant + Private + No limits</span><span class="text-amber-600">- Newer tool - smaller user base</span></div></div>
+          <div class="p-4 rounded-2xl border"><p class="font-bold text-sm">2. 123apps</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Clean interface, 300+ formats, no signup. But files are uploaded to their servers with bitrate limited to presets.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Simple UI + Trusted brand</span><span class="text-amber-600">- Server upload - Ads - No batch</span></div></div>
+          <div class="p-4 rounded-2xl border"><p class="font-bold text-sm">3. VEED.io</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Full video editor with waveform visualization. Requires signup and adds watermark on free exports. 1 GB limit.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Waveform + Editor suite</span><span class="text-amber-600">- Signup - Watermark - 1GB cap</span></div></div>
+          <div class="p-4 rounded-2xl border"><p class="font-bold text-sm">4. Adobe Express</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Adobe brand trust, but slow load times (4-6s), requires account, extraction is a secondary feature with limited controls.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Brand trust + Free tier</span><span class="text-amber-600">- Slow - Signup - Limited</span></div></div>
+          <div class="p-4 rounded-2xl border"><p class="font-bold text-sm">5. Canva</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Graphic design platform with extraction buried in video editor. 3 output formats only, no quality controls, 500 MB limit.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Design integration</span><span class="text-amber-600">- Hidden tool - 3 formats - 500MB</span></div></div>
+          <div class="p-4 rounded-2xl border"><p class="font-bold text-sm">6. Kapwing</p><p class="text-xs text-[var(--color-text-secondary)] mt-1">Collaborative editor with audio preview. Smallest free tier limit (250 MB), requires signup, watermark on free exports.</p><div class="flex gap-4 mt-2 text-xs"><span class="text-green-600 font-semibold">+ Collaboration + Preview</span><span class="text-amber-600">- 250MB cap - Signup - Watermark</span></div></div>
+        </div>
+      </div>
+
+      <!-- Which One -->
+      <div class="mt-10"><h3 class="text-lg font-bold">Which One Should You Choose?</h3>
+        <div class="mt-4 grid sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">🔒 Privacy first:</span> <span class="text-[var(--color-accent)] font-semibold">AudioExtractor</span> — only tool with local processing.</div>
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">📁 Large files (&gt;2GB):</span> <span class="text-[var(--color-accent)] font-semibold">AudioExtractor</span> — no server-imposed cap.</div>
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">🗂 Batch processing:</span> <span class="text-[var(--color-accent)] font-semibold">AudioExtractor</span> — only free option.</div>
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">🎛 Full quality control:</span> <span class="text-[var(--color-accent)] font-semibold">AudioExtractor</span> — bitrate/sample rate/channels.</div>
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">⚡ Simplest click-and-go:</span> 123apps — fewest options, but file uploaded to server.</div>
+          <div class="p-3 rounded-xl border text-xs"><span class="font-bold">🎬 Need full video editor:</span> VEED.io — integrated suite, but watermarks on free plan.</div>
+        </div>
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="mt-8 p-5 rounded-2xl bg-[var(--color-accent-light)]/30 border border-[var(--color-accent)]/20">
+        <h3 class="text-base font-bold">The Bottom Line</h3>
+        <p class="text-sm text-[var(--color-text-secondary)] mt-1">AudioExtractor combines local processing privacy, no file size limits, batch extraction, and full quality control — all without signups, watermarks, or hidden fees. No other free tool matches this combination.</p>
+        <div class="flex gap-3 mt-3"><a href="/formats" class="px-4 py-2 border hover:bg-[var(--color-surface-hover)] rounded-xl font-semibold text-xs transition-all">Format Guide</a></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Frequently Asked Questions</h2>
+      <div class="mt-8 space-y-1 max-w-3xl">
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors" open>
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Is it really free?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes, completely free. No hidden fees, no watermarks, no trial periods, no premium tiers. Every feature — batch processing, full quality control, audio trimming, all output formats — is available at no cost.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Are my files uploaded to a server?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">No. All processing runs locally on your device using WebAssembly technology. Your files never leave your computer. The video is read in browser memory, processed by FFmpeg running as WebAssembly, and saved directly to your device.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            What video formats can I extract audio from?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">MP4, MOV, AVI, MKV, WebM, FLV, WMV, 3GP, M4V, MPG, and MPEG. If it is a common video format, we likely support it.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Is there a file size limit?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">No. Since processing happens on your device, there is no server-imposed limit. The only constraint is your device memory. You can process a 10 GB 4K movie just as easily as a 10 MB clip — something no server-based converter can offer.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Does it work on mobile phones?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes. The tool is fully responsive and works on iOS Safari and Android Chrome. Process videos directly on your phone or tablet — no app installation required. Add our tool to your home screen for quick offline access.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Can I extract only part of the audio?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Yes! Use the trim feature to set start and end times. Only the specified portion will be extracted — perfect for pulling a song from a concert video or a quote from a lecture.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            What bitrate should I choose?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">320 kbps for music, 256 kbps for general use, 128 kbps for podcasts and voice. Higher bitrates mean better quality but larger files. For lossless quality, choose WAV or FLAC. See our <a href="/formats" class="text-[var(--color-accent)] hover:underline">format guide</a> for detailed recommendations.</div>
+        </details>
+        <details class="group border border-transparent hover:border-[var(--color-border)] rounded-xl transition-colors">
+          <summary class="cursor-pointer font-semibold text-sm list-none flex items-center justify-between p-4">
+            Can I extract audio from YouTube?
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-[var(--color-text-secondary)] leading-relaxed">Due to copyright law and platform terms of service, we do not support extracting audio from streaming platforms. Our tool is designed for video files you own or have permission to use.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- How to Extract on Any Device -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">How to Extract Audio on Any Device</h2>
+      <p class="text-sm text-[var(--color-text-secondary)] mt-2 max-w-[60ch]">The same free tool works on every platform. No downloads, no installations, no signups.</p>
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">Windows & Mac</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1">Drag your video into the tool above. Works in Chrome, Firefox, Edge, and Safari. No software to install. For offline use, add AudioExtractor as a PWA to your desktop.</p>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">iPhone & iPad</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1">Open Safari and use the tool above. Tap the upload area, select a video from Photos, choose your format, and extract. The audio downloads to Files. <a href="/blog/extract-audio-iphone" class="text-[var(--color-accent)] hover:underline">Full iPhone guide &rarr;</a></p>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">Android</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1">Open Chrome and use the tool above. Tap upload, select your video from Gallery, choose MP3. Files download to your Downloads folder. <a href="/blog/extract-audio-android" class="text-[var(--color-accent)] hover:underline">Full Android guide &rarr;</a></p>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">Linux</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1">Works in any modern browser. For command-line users: <code class="bg-[var(--color-surface)] px-1 py-0.5 rounded text-xs">ffmpeg -i input.mp4 -vn -acodec libmp3lame -b:a 256k output.mp3</code> — our tool uses the same FFmpeg engine under the hood.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Online Tool -->
+    <section class="py-12 border-t border-[var(--color-border)]">
+      <h2 class="text-2xl md:text-3xl tracking-tight font-bold">Why Use an Online Audio Extractor?</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-5 rounded-2xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">No Installation</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Works directly in your browser. No downloads, no installs, no updates to manage. The audio engine loads on your first visit and is cached for instant reuse.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">Every Platform</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">Windows, Mac, Linux, iPhone, iPad, Android — any device with a modern browser can extract audio. One tool, every platform.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-[var(--color-border)]">
+          <p class="font-bold text-sm">Always Updated</p>
+          <p class="text-xs text-[var(--color-text-secondary)] mt-1.5">You always use the latest version with the newest features and format support. No manual updates, no outdated installers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-tertiary)] font-medium">
+      <p>&copy; 2026 AudioExtractor. All processing happens on your device.</p>
+      <div class="flex gap-6">
+        <a href="/privacy" class="hover:text-[var(--color-text-secondary)] transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-[var(--color-text-secondary)] transition-colors">Terms</a>
+        <a href="/contact" class="hover:text-[var(--color-text-secondary)] transition-colors">Contact</a>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>

@@ -1,0 +1,44 @@
+# AudioExtractor — llms.txt
+# Free, private audio extractor running locally in your browser via WebAssembly.
+
+## AudioExtractor
+> Extract audio from video instantly, privately, with no upload. All processing happens on your device using FFmpeg WebAssembly.
+
+### Core Pages
+- **Home:** [Audio Extractor](https://audio-extractor.com/) — Main extraction tool with full format/quality control
+- **Batch:** [Batch Audio Extractor](https://audio-extractor.com/batch/) — Process multiple videos with shared settings
+- **To MP3:** [Video to MP3 Converter](https://audio-extractor.com/to-mp3/) — Dedicated MP3 extraction with bitrate guide
+- **Formats:** [Audio Format Guide](https://audio-extractor.com/formats/) — MP3, WAV, AAC, FLAC, OGG, OPUS compared
+- **About:** [About AudioExtractor](https://audio-extractor.com/about/) — Team, mission, and how local processing works
+
+### Blog & Guides
+- [MP4 to MP3 Guide](https://audio-extractor.com/blog/mp4-to-mp3/) — Complete conversion walkthrough for all devices
+- [MOV to MP3](https://audio-extractor.com/blog/mov-to-mp3/) — Apple QuickTime file conversion with professional camera support
+- [Android Audio Extraction](https://audio-extractor.com/blog/extract-audio-android/) — Browser-based extraction without app installation
+- [iPhone Audio Extraction](https://audio-extractor.com/blog/extract-audio-iphone/) — Safari-based extraction for iOS
+- [No-Upload Privacy](https://audio-extractor.com/blog/extract-audio-no-upload/) — Why client-side processing is safer and faster
+- [Music Extraction](https://audio-extractor.com/blog/extract-music-from-video/) — Best settings for extracting songs from video
+
+### Key Features
+- **100% Client-Side:** FFmpeg compiled to WebAssembly runs in your browser
+- **No Upload:** Files never leave your device — zero server interaction
+- **Full Control:** Bitrate (128-320 kbps), sample rate (44.1/48 kHz), channels (Stereo/Mono), audio trim
+- **Batch Processing:** Process up to 50+ files with shared settings
+- **PWA Support:** Offline extraction after first visit, add to home screen
+- **No Limits:** No file size caps, no signup, no watermarks, 100% free
+
+### Supported Formats
+**Input:** MP4, MOV, AVI, MKV, WebM, FLV, WMV, 3GP, M4V, MPEG
+**Output:** MP3, WAV, AAC, FLAC, OGG, M4A, WMA, OPUS
+
+### Technical Architecture
+- FFmpeg compiled to WebAssembly (~8 MB cached by service worker)
+- SharedArrayBuffer + Cross-Origin Isolation for multi-threaded encoding
+- All I/O via browser-native APIs: FileReader, Blob, URL.createObjectURL
+- Zero server infrastructure for file processing
+- Astro SSG + React components, deployed to Cloudflare Pages
+
+### Contact
+- [Contact Page](https://audio-extractor.com/contact/)
+- [Privacy Policy](https://audio-extractor.com/privacy/)
+- [Terms of Service](https://audio-extractor.com/terms/)
